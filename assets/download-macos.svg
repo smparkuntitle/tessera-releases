@@ -1,11 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="320" height="68" viewBox="0 0 320 68" role="img" aria-label="macOS용 내려받기 — Apple Silicon (M1 이상) · .dmg">
-  <!-- Tessera 내려받기 단추(BRAND.md: accent-solid 면 + on-accent 전경, 라운드 10px, Pretendard) -->
-  <rect x="0.75" y="0.75" width="318.5" height="66.5" rx="10" fill="#16695C" stroke="#16695C" stroke-width="1.5"/>
-  <g transform="translate(24 20)" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M14 2v18M7 13l7 7 7-7M4 26h20"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="272" height="56" viewBox="0 0 272 56" fill="none" role="img" aria-label="macOS용 내려받기 — Apple Silicon · .dmg">
+  <rect x="0.5" y="0.5" width="271" height="55" rx="4" fill="#17222B" stroke="#17222B" stroke-width="1"/>
+  <g transform="translate(18 17.5) scale(1.25)">
+    <path fill="#FFFFFF" d="M11.1 8.5c0-1.5 1.2-2.2 1.3-2.3-.7-1-1.8-1.2-2.2-1.2-.9-.1-1.8.6-2.3.6-.5 0-1.2-.5-2-.5-1 0-2 .6-2.5 1.6-1.1 1.9-.3 4.6.8 6.1.5.7 1.1 1.6 1.9 1.5.8 0 1-.5 2-.5.9 0 1.2.5 2 .5.8 0 1.3-.8 1.8-1.5.6-.8.8-1.6.8-1.7 0 0-1.6-.6-1.6-2.6zM9.6 4c.4-.5.7-1.2.6-1.9-.6 0-1.4.4-1.8.9-.4.4-.7 1.1-.6 1.8.7.1 1.4-.3 1.8-.8z"/>
   </g>
-  <g font-family="'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Segoe UI', 'Malgun Gothic', 'Noto Sans KR', sans-serif" fill="#FFFFFF">
-    <text x="68" y="31" font-size="18" font-weight="700" letter-spacing="-0.3">macOS용 내려받기</text>
-    <text x="68" y="51" font-size="13" font-weight="500" fill-opacity="0.82" letter-spacing="-0.1">Apple Silicon (M1 이상) · .dmg</text>
+  <g font-family="'Pretendard', 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif" fill="#FFFFFF">
+    <text x="52" y="25" font-size="15" font-weight="600" letter-spacing="-0.2">macOS용 내려받기</text>
+    <text x="52" y="42" font-size="12" font-weight="400" fill-opacity="0.72">Apple Silicon · .dmg</text>
   </g>
 </svg>
