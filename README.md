@@ -11,18 +11,18 @@
 </p>
 
 <p align="center">
-  최신 버전 <b>0.9.17</b> · 2026-12-12 · <a href="CHANGELOG.md">업데이트 노트</a> · <a href="https://github.com/smparkuntitle/tessera-releases/releases">모든 버전</a>
+  최신 버전 <b>0.10.0</b> · 2026-12-12 · <a href="CHANGELOG.md">업데이트 노트</a> · <a href="https://github.com/smparkuntitle/tessera-releases/releases">모든 버전</a>
 </p>
 
 <table align="center">
   <tr>
     <td align="center" valign="top">
-      <a href="https://github.com/smparkuntitle/tessera-releases/releases/download/v0.9.17/Tessera-macOS-0.9.17.dmg"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/download-macos-dark.svg"><img src="assets/download-macos.svg" width="272" height="56" alt="macOS용 내려받기"></picture></a><br>
+      <a href="https://github.com/smparkuntitle/tessera-releases/releases/download/v0.10.0/Tessera-macOS-0.10.0.dmg"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/download-macos-dark.svg"><img src="assets/download-macos.svg" width="272" height="56" alt="macOS용 내려받기"></picture></a><br>
       <sub>Apple Silicon(M1 이상) 맥용이에요</sub>
     </td>
     <td align="center" valign="top">
-      <a href="https://github.com/smparkuntitle/tessera-releases/releases/download/v0.9.17/Tessera-Windows-setup-0.9.17.exe"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/download-windows-dark.svg"><img src="assets/download-windows.svg" width="272" height="56" alt="Windows용 내려받기"></picture></a><br>
-      <sub><a href="https://github.com/smparkuntitle/tessera-releases/releases/download/v0.9.17/Tessera-Windows-offline-setup-0.9.17.exe">폐쇄망(인터넷 없는 PC)용 받기</a></sub>
+      <a href="https://github.com/smparkuntitle/tessera-releases/releases/download/v0.10.0/Tessera-Windows-setup-0.10.0.exe"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/download-windows-dark.svg"><img src="assets/download-windows.svg" width="272" height="56" alt="Windows용 내려받기"></picture></a><br>
+      <sub><a href="https://github.com/smparkuntitle/tessera-releases/releases/download/v0.10.0/Tessera-Windows-offline-setup-0.10.0.exe">폐쇄망(인터넷 없는 PC)용 받기</a></sub>
     </td>
   </tr>
 </table>
@@ -43,31 +43,24 @@
   <sub>결과 표에서 바로 고치고, 바뀐 셀과 지울 행을 검토한 뒤 커밋해요.</sub>
 </p>
 
-## 이번 버전 0.9.17
+## 이번 버전 0.10.0
 
-조회 결과가 많아도 첫 화면을 먼저 볼 수 있고, 결과 표에서 검색하거나 데이터를 내보낼 때 기다리는 시간이 줄었어요.
+Windows 원격·가상 데스크톱(VDI)에서 CPU 사용량을 한 번 더 크게 줄였고, 대용량 결과 정렬·Oracle 데이터 가져오기·여러 창 동시 저장 보호까지 함께 강화했어요.
 
 **새로 생긴 것**
-- 조회가 끝날 때까지 기다리지 않아도 먼저 받은 행부터 보여 드려요. 결과는 기본 20만 행까지 보관해요. 더 필요하면 다시 실행해도 안전한 조회에서 [처음부터 다시 실행해 모두 받기]를 한 번 눌러 전체를 받을 수 있어요. 설정 › 편집기·실행 › 결과에서 화면에 표시할 행 수와 보관할 행 수를 따로 정할 수 있어요.
-- 결과 표에서 바로 고칠 수 있는 항목을 더 정확하게 가려내요. 집계나 조인 결과, 계산식으로 만든 값처럼 직접 바꾸면 안 되는 항목은 미리 편집을 막아요.
-- 설정 › 진단이나 정보 창의 업데이트 칸에서 [자세히 보기]를 누르거나, 정보 창에서 [웹에서 그림과 함께 보기]를 누르면 브라우저에서 해당 버전의 GitHub 업데이트 노트가 열려요. 폐쇄망이나 오프라인에서도 앱 안의 글을 읽을 수 있고, 앱이 그림을 받으려고 외부에 접속하지 않아요.
-
-| 무엇이 | 0.9.16 | 0.9.17 |
-|:--|--:|--:|
-| Oracle 10만 행 조회 | 11.6초 | **5.3초** |
-| 대용량 조회 후 다음 질의(PostgreSQL) | 1.5초 | **즉시** |
+- 2만 행이 넘는 결과 표에서는 정렬·검색·필터 적용을 배경에서 처리해요. 계산하는 동안에도 표를 볼 수 있고, 표 아래 ‘정렬 중…’ 옆의 [취소]를 누르거나 조건을 바꿀 수 있어요. 셀을 고치는 중에 정렬이 끝나도 처음 편집을 시작한 행에 변경 내용이 반영돼요.
+- 여러 Tessera 창에서 서로 다른 연결의 설정이나 비밀번호를 동시에 저장해도 서로 덮어쓰지 않아요. 연결 목록과 비밀번호 금고는 파일을 잠근 뒤 새 내용을 임시 파일에 적어 안전하게 교체해요. 저장 작업은 전용 대기열에서 처리해 저장 중에도 화면을 계속 사용할 수 있어요.
 
 **좋아진 것**
-- 10만 행이 담긴 결과 표에서 검색은 약 3배, INSERT 문으로 내보내기는 약 5배 빨라졌어요.
-- 긴 SQL을 입력할 때 글자가 더 부드럽게 따라와요.
-- Windows 원격·가상 데스크톱에서 글자를 입력할 때 앱의 CPU 사용량이 약 38% 줄었어요.
-- 글자와 배경의 대비를 높이고 화면 배율에 맞춰 간격을 다듬어 표와 안내 문구를 읽기 편해졌어요.
+- Windows 원격·가상 데스크톱(VDI)에서 소프트웨어 그리기(WARP)를 쓸 때 단색 영역을 더 빠르게 그리고, 윤곽선을 부드럽게 다듬는 작업은 필요한 영역에만 적용해요. 화면 배율 100%로 측정했을 때 앱 CPU 사용량이 글자 입력 시 33~36%, 결과 표 휠 스크롤 시 약 52% 줄었어요. 실행 시간 표시를 제외한 화면은 화소 단위로 같았어요.
+- 표준(thin) 드라이버로 UTF-8(AL32UTF8) Oracle 서버에 데이터를 가져올 때 배열로 여러 행을 한꺼번에 넣어요. 10만 행을 가져오는 데 Oracle 11g XE에서 44.7초가 걸렸어요. 기존 방식을 쓴 Oracle 19c(US7ASCII)의 104.3초와 비교하면 약 2.3배 빠른 결과예요. 배열 삽입을 지원하지 않는 열이나 문자셋에는 자동으로 기존 방식을 써요. 오류 행 처리에서 [건너뛰고 거부 파일에 적기]를 고르면 실패한 묶음은 한 행씩 다시 시도해요.
+- SSH 터널로 연결한 PostgreSQL에서 긴 조회를 취소할 때 쓸 보조 연결을 미리 준비해요. 시험 20회 중 19회는 0.1초 안에 취소 응답을 받았고, 20회 모두 같은 세션에서 다시 조회할 수 있었어요.
+- Oracle 클라이언트(Thick) 연결에서도 서버에서 행을 가져올 때부터 보관할 행 수에 상한을 적용해 불필요한 전송을 줄였어요.
 
-**고친 것** — Oracle 자동 연결에 실패하면 실제로 사용할 수 있는 설치 방법과 설정 위치를 안내하도록 바로잡았어요. 결과 표를 열어 둔 채 글자 배율을 바꿀 때 행 번호 칸의 너비도 함께 바뀌도록 고쳤어요. 찾은 글자를 둘러싼 테두리가 첫 글자의 획에 닿던 문제와 앱 안의 업데이트 노트에서 이전 버전의 소제목 일부가 빠지던 문제를 고쳤어요. 대용량 조회를 멈추거나 결과를 일부만 받았을 때 상태줄과 복사·내보내기 안내에 받은 행 수와 결과가 잘렸는지를 일관되게 표시해요.
+**고친 것** — Oracle 시간대 열에 날짜와 시각을 가져올 때 세션 시간대가 중복 적용돼 한국 시간 기준으로 9시간 일찍 저장되던 문제를 고쳤어요. `TIMESTAMP WITH TIME ZONE`은 원본 시각과 오프셋을 보존하고, `TIMESTAMP WITH LOCAL TIME ZONE`은 같은 시점을 세션 시간대에 맞춰 보여 줘요.
 
 **알아 둘 점**
-- 결과가 보관 상한(기본 20만 행)을 넘으면 화면에 안내가 나와요. 설정 › 편집기·실행 › 결과에서 [메모리에 둘 최대 행]을 바꾸거나, 제한 없이 모두 받으려면 `0`으로 설정하세요.
-- Windows 원격·가상 데스크톱에서 CPU 사용량을 더 줄이는 작업은 다음 버전에서도 이어 갈게요.
+- 연결 목록과 비밀번호 금고의 동시 저장 보호는 `0.10.0`부터 적용돼요. `0.9.17` 이하 버전은 새 잠금 규칙을 따르지 않아요. 같은 데이터 폴더를 여러 창에서 사용한다면 모든 창을 `0.10.0`으로 업데이트한 뒤 저장해 주세요.
 
 전체 노트는 [CHANGELOG.md](CHANGELOG.md)에 있어요.
 
@@ -78,7 +71,7 @@ Apple·Microsoft 유료 인증서로 서명하지 않아, 처음 한 번은 운�
 <details>
 <summary><b>macOS</b>에서 처음 열 때</summary>
 
-1. `Tessera-macOS-0.9.17.dmg`를 열고 Tessera를 응용 프로그램 폴더로 옮겨요.
+1. `Tessera-macOS-0.10.0.dmg`를 열고 Tessera를 응용 프로그램 폴더로 옮겨요.
 2. 처음 열 때 "확인할 수 없는 개발자" 안내가 뜨면 **완료**를 눌러요.
 3. **시스템 설정 › 개인정보 보호 및 보안** 맨 아래 **그래도 열기** → **열기**.
 
@@ -88,7 +81,7 @@ Apple·Microsoft 유료 인증서로 서명하지 않아, 처음 한 번은 운�
 <summary><b>Windows</b>에서 처음 설치할 때</summary>
 
 1. Edge 경고가 뜨면 **[⋯] › 유지 › 그래도 계속**.
-2. `Tessera-Windows-setup-0.9.17.exe`를 실행하고, "PC 보호" 창이면 **추가 정보 › 실행**.
+2. `Tessera-Windows-setup-0.10.0.exe`를 실행하고, "PC 보호" 창이면 **추가 정보 › 실행**.
 3. 관리자 권한 없이 설치돼요. 인터넷이 없는 PC는 폐쇄망용으로 설치하고, 업데이트도 새 설치본을 덮어 설치해요.
 
 </details>
