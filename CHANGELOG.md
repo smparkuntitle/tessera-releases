@@ -1,5 +1,38 @@
 # Tessera 업데이트 노트
 
+## 0.13.0 — 2026-12-15
+테이블 관계도(ERD)에서 여러 테이블의 구조와 연결을 한눈에 볼 수 있어요. Windows 가상 데스크톱에서는 SQL 입력과 탭 전환이 더 빨라졌어요. Explore tables and their relationships in a new diagram view. Typing SQL and switching tabs are faster on Windows virtual desktops.
+
+### 새로 생긴 것
+- Oracle, PostgreSQL, MySQL, SQL Server에서 테이블을 오른쪽 클릭하고 [관계도(ERD) 보기]를 선택하세요. 여러 테이블을 함께 선택하거나 스키마 전체의 관계도를 열 수도 있어요. 테이블이 많은 스키마에서는 연결이 많은 테이블부터 보여 줘요.
+- In Oracle, PostgreSQL, MySQL and SQL Server, right-click a table and choose [View ERD]. You can also open a diagram for several selected tables or an entire schema. In large schemas, the most connected tables appear first.
+- 주문이 어느 고객의 것인지 궁금하다면 주문 테이블에서 외래 키(FK)로 바로 연결된 테이블을 한 단계 펼쳐 보세요. 관계선을 선택하면 양쪽 열과 삭제 규칙이 아래에 나타나요. 이렇게 테이블 사이의 연결을 하나씩 따라갈 수 있어요.
+- To see which customer placed an order, expand the orders table to show its immediate neighbors linked by foreign keys. Select a line to see the matching columns and the delete rule below the diagram. Follow the links one at a time to trace a path between tables.
+
+![고객, 매장, 주문, 주문 항목, 결제 테이블의 키와 연결선, 선택한 주문과 고객의 외래 키 정보가 보이는 관계도](assets/v0130-erd.webp)
+
+- 필요한 테이블을 선택하고 [통합 DDL 추출]을 누르면 테이블 정의를 한 번에 내보낼 수 있어요. [Mermaid 복사]를 누르면 현재 관계도를 문서에 붙여 넣을 수 있는 코드로 복사해요.
+- Select the tables you need and choose [Export combined DDL] to export their definitions together. Choose [Copy Mermaid] to paste the current diagram into a document as Mermaid code.
+
+### 좋아진 것
+- Windows 가상 데스크톱에서 소프트웨어 렌더링(WARP)을 쓸 때 SQL 입력, 사이드바 클릭, 탭 전환, 설정 창 열기와 닫기에 더 빠르게 반응해요. 예를 들어 사이드바에서 연결을 클릭한 뒤 앱이 처음 응답하기까지 걸린 시간의 중앙값이 25.0ms에서 15.3ms로 줄었어요.
+- On Windows virtual desktops using software rendering (WARP), Tessera responds faster when you type SQL, click the sidebar, switch tabs or open and close Settings. For example, the median time to the first app response after selecting a connection fell from 25.0 ms to 15.3 ms.
+- Windows PC 한 대에서 0.12.1과 다섯 번씩 번갈아 비교했어요. 평균 CPU 사용량은 편집 중인 SQL에 글자를 입력할 때 56%, 사이드바 그룹을 펼치고 접을 때 40%, 설정 창을 열고 닫을 때 88% 줄었어요. 60Hz 화면에서 편집기와 결과 표를 스크롤할 때도 화면이 더 고르게 움직여요.
+- In five paired tests against 0.12.1 on one Windows PC, average CPU use fell by 56% when typing in an already modified query, 40% when expanding and collapsing sidebar groups and 88% when opening and closing Settings. Scrolling in the editor and results grid is also smoother on a 60 Hz display.
+
+### 고친 것
+- 사이드바의 객체 목록 오른쪽에 스크롤바 자리를 따로 마련했어요. 이제 목록이 길어도 스크롤바가 개수나 예상 행 수를 가리지 않아요.
+- The sidebar now reserves space for the scrollbar so object counts and estimated row counts stay visible even in long lists.
+
+![스크롤바와 예상 행 수가 나란히 보이는 사이드바, 주문을 조회하는 SQL과 결과 표](assets/v0130-workspace.webp)
+
+- SQL에 숫자를 입력할 때 관련 없는 자동 완성 목록이 뜨지 않아요. 설정 창을 닫고 편집기로 돌아오면 입력 커서가 바로 보여요.
+- Typing numbers in SQL no longer brings up unrelated suggestions. The text cursor reappears as soon as you close Settings and return to the editor.
+
+### 알아 둘 점
+- 원격 가상 데스크톱(VDI)에서는 네트워크와 화면 전송 방식에 따라 체감 속도가 달라질 수 있어요. 큰 결과 표를 빠르게 스크롤할 때의 CPU 사용량은 다음 버전에서 더 줄여 나갈게요.
+- On a remote virtual desktop (VDI), how fast the app feels depends on your network and how the desktop streams the screen. We’ll continue reducing CPU use when scrolling quickly through large results in future versions.
+
 ## 0.12.1 — 2026-12-14
 Windows에서 창의 모든 모서리와 변을 잡고 크기를 조절할 수 있어요. 오래 작업하거나 앱을 잠시 쓰지 않을 때 디스크 쓰기와 불필요한 백그라운드 동작을 줄였어요. On Windows, you can now resize the window from all eight directions. Tessera writes less to disk and wakes up less often during editing and idle time.
 
