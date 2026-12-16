@@ -1,5 +1,42 @@
 # Tessera 업데이트 노트
 
+## 0.14.0 — 2026-12-17
+PostgreSQL 연결 하나로 여러 데이터베이스를 오가며 작업할 수 있어요. 결과 표에서는 여러 행을 함께 고르고 값 끝에 숨은 공백도 확인할 수 있어요. Switch between databases on a single PostgreSQL connection. In the results grid, you can select multiple rows and spot trailing spaces.
+
+### 새로 생긴 것
+- PostgreSQL 연결을 펼치면 같은 서버에 있는 여러 데이터베이스가 보여요. 연결 → 데이터베이스 → 스키마 → 객체 순서로 펼쳐 보거나 작업할 데이터베이스를 바꿀 수 있어요. 외부 테이블과 분할 인덱스도 목록과 검색 결과에 나타나요.
+- Expand a PostgreSQL connection to see the databases on that server. Browse from connection to database to schema to object, or switch to another database. Foreign tables and partitioned indexes now appear in the list and search results.
+
+![매장 관리 연결 아래의 postgres와 posdev, posdev의 스키마와 테이블, 도구 모음과 탭, 상태 줄에 표시된 현재 데이터베이스](assets/v0140-multidb.webp)
+
+- 도구 모음과 상태 줄, 탭에서 현재 데이터베이스를 확인할 수 있어요. 다른 데이터베이스로 바꿔도 이전에 열어 둔 결과 표의 변경 사항이 새 데이터베이스에 잘못 저장되지 않도록 막아 줘요.
+- Check the current database in the toolbar, status bar or tab. When you switch databases, Tessera prevents edits in an earlier results grid from being saved to the wrong database.
+
+### 좋아진 것
+- 결과 표에서 [행 추가]를 누르면 새 행으로 이동해 첫 칸부터 바로 입력할 수 있어요. 행 번호를 클릭해 한 행을 고르거나, Ctrl(맥에서는 Cmd)을 누른 채 클릭해 떨어진 행을 하나씩 더 고르세요. Shift를 누르면 연속된 행을 선택해요. 선택한 행을 한꺼번에 복사하거나 복제하거나 삭제할 수 있어요. SQL 편집기에서도 줄 번호를 끌어 여러 줄을 선택할 수 있어요.
+- Choose [Add row] in the results grid to start typing in the first cell of the new row. Click a row number to select it, Ctrl-click (Cmd-click on Mac) to add nonadjacent rows, or Shift-click to select a range. You can copy, duplicate or delete the selected rows together. In the SQL editor, drag across line numbers to select multiple lines.
+- 값 앞뒤의 공백은 가운뎃점(·)으로 보여요. 예를 들어 `'text       '`처럼 끝에 공백이 일곱 개 있으면 셀 오른쪽에도 공백 표시가 나타나요. 좁은 셀을 편집할 때는 넓은 한 줄 입력창이 셀 위에 떠서 첫 글자부터 볼 수 있어요. 편집하거나 필터를 적용하고 복사하거나 저장해도 뒤쪽 공백은 그대로 남아요.
+- Middle dots (·) mark leading and trailing spaces. A badge on the right also flags trailing spaces, like the seven in `'text       '`. When you edit a narrow cell, a wider single-line field opens over it so you can see the start of the value. Editing, filtering, copying and saving preserve trailing spaces.
+
+![여러 행을 선택하고 새 행을 추가한 결과 표와 공백 일곱 개가 보이는 한 줄 입력창](assets/v0140-grid-ux.webp)
+
+- Windows PC 한 대에서 소프트웨어 렌더링(WARP)으로 0.13.0과 이번 버전을 다섯 번씩 번갈아 비교했어요. 10만 행 조회를 마친 뒤 결과 표를 처음 보여 줄 때 전체 화면을 다시 그린 횟수가 200회 중 200회에서 200회 중 0회로 줄었어요. 처음 갱신한 화면 면적은 평균 53% 줄었어요.
+- We alternated between 0.13.0 and this version in five paired tests on one Windows PC using software rendering (WARP). When the grid first appeared after a 100,000-row query, full-screen redraws dropped from 200 out of 200 to 0 out of 200. The first update covered 53% less screen area on average.
+- 다섯 쌍의 측정에서 평균 CPU 사용량이 얼마나 줄었는지 중앙값으로 비교했어요. 결과 표와 연결 목록에서 마우스 포인터를 행 사이로 옮길 때 각각 34%와 40%, 객체 트리를 60Hz로 스크롤할 때 26%, 10만 행을 조회할 때 25%, 설정 창을 열고 닫을 때 19% 줄었어요.
+- Across the five pairs, the median reduction in average CPU use was 34% when moving the pointer between grid rows, 40% when moving between connections, 26% when scrolling the object tree at 60 Hz, 25% when querying 100,000 rows and 19% when opening and closing Settings.
+
+### 고친 것
+- 결과 표에서 아무 값도 입력하지 않은 새 행이 뜻하지 않게 저장되거나 행 번호를 다시 클릭하면 편집이 막히던 문제를 고쳤어요.
+- Tessera no longer saves untouched blank rows by mistake or blocks editing when you click a row number again.
+- PostgreSQL에서 일반 테이블로 데이터를 가져올 때 스키마 이름을 생략해도 올바른 테이블을 찾으면 가져오기를 계속해요.
+- PostgreSQL imports now proceed when you omit the schema name and PostgreSQL resolves the name to a regular table.
+
+### 알아 둘 점
+- 한 연결에서 여러 데이터베이스를 트리로 탐색하는 기능은 PostgreSQL부터 지원해요. SQL Server 등 다른 데이터베이스는 기존 연결 방식을 그대로 사용해요.
+- PostgreSQL is the first to support browsing multiple databases in one connection tree. SQL Server and other databases still use their existing connection methods.
+- 원격 가상 데스크톱(VDI)에서는 네트워크와 화면 전송 방식에 따라 체감 속도가 달라질 수 있어요. 큰 결과 표를 빠르게 스크롤할 때의 CPU 사용량은 다음 버전에서 더 줄여 나갈게요.
+- On a remote virtual desktop (VDI), performance depends on your network and how the desktop streams the screen. In the next version, we’ll work on reducing CPU use further when scrolling quickly through large results.
+
 ## 0.13.0 — 2026-12-15
 테이블 관계도(ERD)에서 여러 테이블의 구조와 연결을 한눈에 볼 수 있어요. Windows 가상 데스크톱에서는 SQL 입력과 탭 전환이 더 빨라졌어요. Explore tables and their relationships in a new diagram view. Typing SQL and switching tabs are faster on Windows virtual desktops.
 
