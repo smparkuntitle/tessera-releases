@@ -11,18 +11,18 @@
 </p>
 
 <p align="center">
-  최신 버전 <b>0.15.0</b> · 2026-12-18 · <a href="CHANGELOG.md">업데이트 노트</a> · <a href="https://github.com/smparkuntitle/tessera-releases/releases">모든 버전</a>
+  최신 버전 <b>0.15.1</b> · 2026-12-18 · <a href="CHANGELOG.md">업데이트 노트</a> · <a href="https://github.com/smparkuntitle/tessera-releases/releases">모든 버전</a>
 </p>
 
 <table align="center">
   <tr>
     <td align="center" valign="top">
-      <a href="https://github.com/smparkuntitle/tessera-releases/releases/download/v0.15.0/Tessera-macOS-0.15.0.dmg"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/download-macos-dark.svg"><img src="assets/download-macos.svg" width="272" height="56" alt="macOS용 내려받기"></picture></a><br>
+      <a href="https://github.com/smparkuntitle/tessera-releases/releases/download/v0.15.1/Tessera-macOS-0.15.1.dmg"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/download-macos-dark.svg"><img src="assets/download-macos.svg" width="272" height="56" alt="macOS용 내려받기"></picture></a><br>
       <sub>Apple Silicon(M1 이상) 맥용이에요</sub>
     </td>
     <td align="center" valign="top">
-      <a href="https://github.com/smparkuntitle/tessera-releases/releases/download/v0.15.0/Tessera-Windows-setup-0.15.0.exe"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/download-windows-dark.svg"><img src="assets/download-windows.svg" width="272" height="56" alt="Windows용 내려받기"></picture></a><br>
-      <sub><a href="https://github.com/smparkuntitle/tessera-releases/releases/download/v0.15.0/Tessera-Windows-offline-setup-0.15.0.exe">폐쇄망(인터넷 없는 PC)용 받기</a></sub>
+      <a href="https://github.com/smparkuntitle/tessera-releases/releases/download/v0.15.1/Tessera-Windows-setup-0.15.1.exe"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/download-windows-dark.svg"><img src="assets/download-windows.svg" width="272" height="56" alt="Windows용 내려받기"></picture></a><br>
+      <sub><a href="https://github.com/smparkuntitle/tessera-releases/releases/download/v0.15.1/Tessera-Windows-offline-setup-0.15.1.exe">폐쇄망(인터넷 없는 PC)용 받기</a></sub>
     </td>
   </tr>
 </table>
@@ -43,41 +43,29 @@
   <sub>결과 표에서 바로 고치고, 바뀐 셀과 지울 행을 검토한 뒤 커밋해요.</sub>
 </p>
 
-## 이번 버전 0.15.0
+## 이번 버전 0.15.1
 
-Redis, Valkey, Memcached 연결을 SQL 연결 옆에서 열 수 있어요. 키가 언제 만료되는지 확인하고, 캐시 적중률이 떨어진 구간과 느린 명령을 살펴보세요. Open Redis, Valkey and Memcached alongside your SQL connections. Check when a key expires, spot dips in cache hit rate and investigate slow commands.
-
-**새로 생긴 것**
-- 사이드바에서 인메모리 연결을 열면 전용 작업 탭이 생겨요. 개요에서 서버 상태와 이상 징후를 확인한 뒤 데이터 탐색, 명령 콘솔, 모니터링, 클라이언트, 느린 명령으로 이동할 수 있어요. 열어 둔 SQL 탭과 트랜잭션은 그대로 유지돼요.
-- Open an in-memory connection in the sidebar to get a dedicated workspace. Start in Overview to check server health and warnings, then switch to the data browser, command console, monitoring, clients or slow commands. Your SQL tabs and transactions stay in place.
-- Redis와 Valkey에서는 SCAN으로 키를 조금씩 불러와요. 구분자로 묶인 키를 따라가거나 HSCAN, SSCAN, ZSCAN으로 해시, 집합, 정렬 집합 안을 검색하세요. Memcached는 정확한 키를 입력해 Meta 명령 mg로 조회해요.
-- Redis and Valkey load keys in batches with SCAN. Browse keys by separator or search inside hashes, sets and sorted sets with HSCAN, SSCAN and ZSCAN. For Memcached, enter the exact key to look it up with the Meta command mg.
-- 키를 선택하면 남은 시간(TTL)과 값을 확인할 수 있어요. 문자열 미리보기는 최대 64 KiB로 제한해요. JSON과 Gzip을 읽고 바이너리는 16진수(Hex)로 볼 수 있어요. 큰 값이 중간에 잘리면 JSON은 자동 판독으로, Gzip은 Hex로 전환해요.
-- Select a key to check its time to live (TTL) and value. String previews are limited to 64 KiB. Inspect JSON and Gzip data or view binary values in hex. For truncated previews, JSON switches to automatic detection and Gzip switches to hex.
-- 명령 콘솔은 읽기 전용으로 시작해요. 쓰기가 허용된 대상에서 잠금을 풀고 실행 계획을 확인해야 만료 시간이 있는 새 키 한 개를 만들 수 있어요. Redis와 Valkey는 SET NX PX로 기존 값을 보호해요. Memcached의 add는 TLS와 별도 쓰기 승인이 필요하며 기본 연결에서는 차단돼요.
-- The command console starts in read-only mode. On a target that allows writes, unlock it and confirm the plan to create one new key with an expiry. Redis and Valkey use SET with NX and PX to prevent overwrites. Memcached add requires TLS and separate write approval, so it is blocked on default connections.
-- KEYS *, FLUSHALL, EVAL 같은 고위험 명령은 실행 전에 차단해요. 민감한 명령 인자와 클라이언트 정보는 가리고, 콘솔 이력은 현재 세션에 최대 100건만 남겨요.
-- Tessera blocks high-risk commands such as KEYS *, FLUSHALL and EVAL before execution. It masks sensitive command arguments and client details and keeps up to 100 console entries in the current session.
-- 모니터링에서는 최근 구간과 누적 적중률을 따로 보여 줘요. Redis와 Valkey의 Primary 합계에서 복제본은 제외해요. 느린 명령에서는 Redis의 SLOWLOG와 Valkey 8.1 이상의 COMMANDLOG 기록을 마이크로초(µs) 단위로 확인하고, 서버에 다시 요청하지 않고도 패턴별로 묶어 볼 수 있어요.
-- Monitoring separates the latest interval’s hit rate from the cumulative rate. Primary totals for Redis and Valkey exclude replicas. The slow commands view preserves microsecond (µs) timings from Redis SLOWLOG and Valkey 8.1+ COMMANDLOG. Group the loaded records by pattern without querying the server again.
-- 인메모리 연결 설정은 SQL 프로필과 분리해 kv-profiles.json에 저장해요. 암호화 금고에서 데이터 서버, Sentinel, SSH 로그인, SSH 키, TLS 키의 비밀번호 다섯 항목을 새 세대로 함께 교체해요.
-- In-memory connection settings live in kv-profiles.json, separate from SQL profiles. The encrypted vault rotates five secret slots together for the data server, Sentinel, SSH login, SSH key and TLS key.
-- SSH 점프 서버를 통해 여러 노드에 연결할 때 허용된 주소와 TLS 서버 이름(SNI)을 확인해요. 상호 TLS 인증(mTLS)을 지원하고, 클러스터에서는 MOVED와 ASK 응답을 따라가며 복제본을 구분해요. Sentinel 장애 전환을 감지하면 쓰기를 다시 잠그고 이전 실행 계획을 무효화해요.
-- When connecting to multiple nodes through an SSH jump host, Tessera checks allowed addresses and TLS server names (SNI). It supports mutual TLS (mTLS), follows MOVED and ASK redirects in clusters and distinguishes replicas. A detected Sentinel failover locks writes again and invalidates the previous plan.
+선택한 메뉴와 결과 탭을 코발트 블루로 표시해요. 인메모리 모니터링에서는 적중률이 떨어지거나 지연이 길어진 구간을 다섯 가지 색으로 구분할 수 있어요. Cobalt blue highlights the selected menu item and results tab. Five colors help you spot dips in cache hit rate and spikes in latency.
 
 **좋아진 것**
-- MariaDB에서 시퀀스(SEQUENCE)를 목록과 검색으로 찾고, 다음 번호를 쓰지 않고 SHOW CREATE SEQUENCE로 정의를 확인하세요. 이력을 관리하는 SYSTEM VERSIONED 테이블에는 표식을 붙이고 결과 표에서 편집을 막아요.
-- Browse and search MariaDB sequences. SHOW CREATE SEQUENCE displays the definition without consuming the next number. Tessera marks SYSTEM VERSIONED tables and blocks edits in the results grid.
-- Oracle에서는 시스템 스키마를 숨겨도 현재 스키마(CURRENT_SCHEMA)가 보여요. 패키지 명세(PACKAGE_SPEC)와 본문(PACKAGE_BODY)을 따로 탐색하고 각각의 DDL을 열 수 있어요.
-- In Oracle, CURRENT_SCHEMA stays visible even when system schemas are hidden. Browse package specifications (PACKAGE_SPEC) and bodies (PACKAGE_BODY) separately and open the DDL for each.
-- 결과 표는 한 화면을 그리는 동안 보이는 행의 정보를 재사용해요. 모니터링의 계단형 차트는 사각형으로 그려 다중 샘플링(MSAA)이 필요 없어요. 모니터링을 멈추거나 탭이 비활성 상태가 되면 유휴 상태에서 차트를 다시 그리지 않아요.
-- The results grid reuses visible row information within each frame. Monitoring draws stepped charts with rectangles, avoiding multisample anti-aliasing (MSAA). Idle charts stop redrawing when you pause monitoring or switch away from the tab.
+- 다크·라이트 테마의 옥색 강조색을 차분한 코발트 블루(Cobalt Blue)로 바꿨어요. 글자와 버튼은 배경과 충분한 대비를 유지하면서, 오래 작업할 때 눈이 덜 피로하도록 주변의 색 강조를 줄였어요.
+- Both themes now use cobalt blue in place of teal. Text and controls retain their contrast against the background, with fewer competing highlights to ease eye strain during long sessions.
+- 넓은 창에서는 Redis와 Valkey의 개요, 데이터 탐색, 명령 콘솔, 모니터링, 클라이언트, 느린 명령을 상단 탭으로 바로 열 수 있어요. 창이 좁아지면 같은 메뉴를 드롭다운에서 선택해요. Memcached에는 느린 명령 탭이 없어요.
+- In a wide window, use the tabs at the top to switch between Overview, Data Browser, Command Console, Monitoring, Clients and Slow Commands for Redis and Valkey. The tabs collapse into a dropdown in narrower windows. Memcached omits Slow Commands.
+- 적중률·처리량·네트워크 전송량은 값이 클수록 `빨강 → 주황 → 노랑 → 녹색 → 파랑`으로 표시해요. CPU 사용률·지연 시간·메모리 사용량은 값이 클수록 부담이 커져서 `파랑 → 녹색 → 노랑 → 주황 → 빨강` 순으로 바뀌어요.
+- As hit rate, throughput or network traffic rises, the bars change from red to orange, yellow, green and blue. Higher CPU usage, latency and memory use indicate more load, so those bars run from blue through green, yellow and orange to red.
+- 차트마다 가로 안내선 세 개를 넣고 막대 사이를 띄운 뒤 윗부분을 강조했어요. 현재 값과 최소·평균·최대 값을 MiB, KiB/s, k ops/s, ms, % 같은 단위로 읽고, 범례에서 다섯 색의 순서를 확인하세요.
+- Three horizontal guides, gaps between bars and highlighted tops make heights easier to compare. Each chart shows the current value, minimum, average and maximum in units such as MiB, KiB/s, k ops/s, ms and %. A five-color legend shows which way the scale runs.
+- 느린 명령에서는 서버 실행 시간을 1ms, 10ms, 100ms 기준으로 나눠 네 가지 색의 카드에 명령 수를 보여 줘요. 개요, 데이터 탐색, 명령 콘솔, 클라이언트와 상태줄도 여백과 경계를 다듬었어요. 쓰기 확인창에서는 화면 읽기 프로그램이 대상과 작업 요약, 경고, 확인 문구를 각각 읽어 줘요.
+- Slow Commands groups server execution times into four color-coded cards with cutoffs at 1, 10 and 100 ms. We refined spacing and borders in Overview, Data Browser, Command Console, Clients and the status bar. Screen readers can now identify the target, action summary, warning and confirmation phrase separately before a write.
 
-**고친 것** — 붙여넣기를 기다리는 사이 편집 내용이 바뀌었다가 원래 값으로 돌아와도 이전 붙여넣기가 적용되지 않아요. SQL 편집기에서 대상을 바꾸면 이전 대상의 자동완성 후보가 늦게 도착해도 표시하지 않아요. A pending paste is discarded if you edit a value and then change it back. After you switch targets in the SQL editor, late autocomplete suggestions from the previous target are discarded too. 900×560 크기의 창에서도 긴 제목이 검색이나 창 제어 버튼을 가리지 않아요. Long titles no longer cover search or window controls in a 900×560 window.
+**고친 것** — 팝업·드롭다운·자동완성 메뉴, 결과·실행 계획·메시지 탭과 행 편집 폼의 수정한 칸에서 한쪽만 굵은 테두리가 둥근 모서리를 따라 휘어 보이던 문제를 고쳤어요. 선택한 항목과 수정한 칸은 네 면의 두께를 1px로 맞추고 배경색으로 구분해요. Fixed curved edges caused by a thicker border on one side of popup, dropdown and autocomplete items, the Results, Execution Plan and Messages tabs, and edited fields in the row form. Selected items and edited fields now use an even 1 px border and a tinted background.
 
 **알아 둘 점**
-- 기존 키 편집, 메모리 분석, 노드 연결 구조 보기, 메시징은 후속 버전에서 확장할 예정이에요. SQL Server 한 연결에서 여러 데이터베이스를 오가는 화면도 이후에 제공할 예정이에요.
-- Editing existing keys, memory analysis, topology views, messaging and switching between databases within a SQL Server connection are planned for future releases.
+- 메모리 사용량, 처리량, 네트워크 전송량의 색은 최근 관측한 최댓값을 기준으로 정해요. 메모리 막대가 빨간색이어도 서버 메모리가 가득 찼다는 뜻은 아니에요.
+- Memory, throughput and network traffic are colored relative to their highest recent reading. A red memory bar alone does not mean the server is out of memory.
+- 가상 데스크톱(VDI)에서도 차트는 다중 샘플링(MSAA) 없이 그려요. 모니터링을 멈추거나 다른 탭으로 옮기면 유휴 차트는 다시 그리지 않아요(0fps).
+- Charts render without multisample anti-aliasing (MSAA), including on virtual desktops (VDI). When you pause monitoring or switch tabs, idle charts stop redrawing (0 fps).
 
 전체 노트는 [CHANGELOG.md](CHANGELOG.md)에 있어요.
 
@@ -88,7 +76,7 @@ Apple·Microsoft 유료 인증서로 서명하지 않아, 처음 한 번은 운�
 <details>
 <summary><b>macOS</b>에서 처음 열 때</summary>
 
-1. `Tessera-macOS-0.15.0.dmg`를 열고 Tessera를 응용 프로그램 폴더로 옮겨요.
+1. `Tessera-macOS-0.15.1.dmg`를 열고 Tessera를 응용 프로그램 폴더로 옮겨요.
 2. 처음 열 때 "확인할 수 없는 개발자" 안내가 뜨면 **완료**를 눌러요.
 3. **시스템 설정 › 개인정보 보호 및 보안** 맨 아래 **그래도 열기** → **열기**.
 
@@ -98,7 +86,7 @@ Apple·Microsoft 유료 인증서로 서명하지 않아, 처음 한 번은 운�
 <summary><b>Windows</b>에서 처음 설치할 때</summary>
 
 1. Edge 경고가 뜨면 **[⋯] › 유지 › 그래도 계속**.
-2. `Tessera-Windows-setup-0.15.0.exe`를 실행하고, "PC 보호" 창이면 **추가 정보 › 실행**.
+2. `Tessera-Windows-setup-0.15.1.exe`를 실행하고, "PC 보호" 창이면 **추가 정보 › 실행**.
 3. 관리자 권한 없이 설치돼요. 인터넷이 없는 PC는 폐쇄망용으로 설치하고, 업데이트도 새 설치본을 덮어 설치해요.
 
 </details>
