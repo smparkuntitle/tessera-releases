@@ -11,18 +11,18 @@
 </p>
 
 <p align="center">
-  최신 버전 <b>0.18.0</b> · 2026-12-22 · <a href="CHANGELOG.md">업데이트 노트</a> · <a href="https://github.com/smparkuntitle/tessera-releases/releases">모든 버전</a>
+  최신 버전 <b>0.19.0</b> · 2026-12-23 · <a href="CHANGELOG.md">업데이트 노트</a> · <a href="https://github.com/smparkuntitle/tessera-releases/releases">모든 버전</a>
 </p>
 
 <table align="center">
   <tr>
     <td align="center" valign="top">
-      <a href="https://github.com/smparkuntitle/tessera-releases/releases/download/v0.18.0/Tessera-macOS-0.18.0.dmg"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/download-macos-dark.svg"><img src="assets/download-macos.svg" width="272" height="56" alt="macOS용 내려받기"></picture></a><br>
+      <a href="https://github.com/smparkuntitle/tessera-releases/releases/download/v0.19.0/Tessera-macOS-0.19.0.dmg"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/download-macos-dark.svg"><img src="assets/download-macos.svg" width="272" height="56" alt="macOS용 내려받기"></picture></a><br>
       <sub>Apple Silicon(M1 이상) 맥용이에요</sub>
     </td>
     <td align="center" valign="top">
-      <a href="https://github.com/smparkuntitle/tessera-releases/releases/download/v0.18.0/Tessera-Windows-setup-0.18.0.exe"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/download-windows-dark.svg"><img src="assets/download-windows.svg" width="272" height="56" alt="Windows용 내려받기"></picture></a><br>
-      <sub><a href="https://github.com/smparkuntitle/tessera-releases/releases/download/v0.18.0/Tessera-Windows-offline-setup-0.18.0.exe">폐쇄망(인터넷 없는 PC)용 받기</a></sub>
+      <a href="https://github.com/smparkuntitle/tessera-releases/releases/download/v0.19.0/Tessera-Windows-setup-0.19.0.exe"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/download-windows-dark.svg"><img src="assets/download-windows.svg" width="272" height="56" alt="Windows용 내려받기"></picture></a><br>
+      <sub><a href="https://github.com/smparkuntitle/tessera-releases/releases/download/v0.19.0/Tessera-Windows-offline-setup-0.19.0.exe">폐쇄망(인터넷 없는 PC)용 받기</a></sub>
     </td>
   </tr>
 </table>
@@ -43,57 +43,47 @@
   <sub>결과 표에서 바로 고치고, 바뀐 셀과 지울 행을 검토한 뒤 커밋해요.</sub>
 </p>
 
-## 이번 버전 0.18.0
+## 이번 버전 0.19.0
 
-세션 모니터에서 쿼리가 어떤 세션을 기다리는지 확인하세요. 같은 탭에서 두 결과 표의 셀을 비교하고, SQL을 고친 뒤 실행 계획이 어떻게 달라졌는지도 볼 수 있어요. See which session is holding up a query in Session Monitor. Compare two result sets cell by cell and see how the execution plan changes after you edit your SQL.
+새 연결 창에서 데이터베이스와 인메모리 저장소를 한 번에 검색하세요. 결과 표에서 셀을 골라 값의 분포를 살펴보고, 다른 연결의 표로 데이터를 바로 복사할 수 있어요. Search databases and in-memory stores in one place. Select cells to explore their distribution, or copy a table directly to another connection.
 
 **새로 생긴 것**
-- PostgreSQL, MySQL, MariaDB, Oracle(11g XE·19c), SQL Server, ClickHouse에 연결한 뒤 `Ctrl+Shift+M`(macOS `⌘⇧M`)으로 세션 모니터를 열어 보세요. 쿼리 메뉴와 명령 팔레트에서도 열 수 있어요.
-- Open Session Monitor with `Ctrl+Shift+M` (`⌘⇧M` on macOS), from the Query menu or from the command palette. It supports PostgreSQL, MySQL, MariaDB, Oracle (11g XE and 19c), SQL Server and ClickHouse.
-- 별도의 읽기 전용 연결로 세션을 조회해요. 작업 중인 트랜잭션은 그대로 유지되고, PostgreSQL에서 이미 실패한 트랜잭션(`25P02`)도 자동으로 롤백하지 않아요. ClickHouse를 제외한 다섯 데이터베이스에서는 권한이 허용하는 범위에서 어떤 세션이 다른 세션을 막고 있는지 차단 관계를 볼 수 있어요.
-- A separate read-only connection collects session data. It leaves your transaction intact, even if it has already failed in PostgreSQL (`25P02`). On all five databases other than ClickHouse, the blocking tree shows which sessions hold up others, subject to your permissions.
-- 직접 새로 고치거나 자동 새로 고침 간격을 선택하세요. 다른 탭으로 옮기거나 모니터 탭을 닫으면 주기적인 조회가 멈춰요. 앱을 종료할 때 모니터 탭은 복원 목록에 저장하지 않아요.
-- Refresh manually or choose an automatic refresh interval. Polling stops when you switch away from the monitor tab or close it. Tessera leaves monitor tabs out of the saved session when you quit.
-- 한 탭에 결과가 두 개 이상 있으면 [비교]를 눌러 두 표를 셀 단위로 비교하세요. 결과 비교 탭에서 같음·변경·추가·삭제 건수와 바뀐 셀의 이전 값과 새 값을 볼 수 있어요. 한쪽 결과가 잘렸거나 일부만 로드됐다면 요약에 비교 범위가 표시돼요.
-- With at least two results in one tab, choose Compare to see unchanged, changed, added and deleted row counts and the old and new values in each changed cell. The summary flags a limited comparison if either result was truncated or only partially loaded.
-- 행은 행 번호나 키 열로, 열은 이름이나 위치로 맞출 수 있어요. 앞뒤 공백과 대소문자를 무시하거나 차이만 볼 수 있어요. A와 B를 바꾸고 다시 비교하거나 차이를 복사하거나 파일로 저장할 수 있어요.
-- Match rows by position or key columns and columns by name or position. Ignore leading and trailing spaces or letter case, or show only differences. You can swap A and B, rerun the comparison, copy the differences or save them to a file.
-- 저부하 Apple M4에서 이번 버전의 Release 후보 빌드로 양쪽에 각각 10만 행×10열을 놓고 비교 계산을 5회씩 측정했어요. 입력 생성 시간을 뺀 중앙값은 행 번호 기준 5.29 ms, 정수 키 한 열 기준 44.44 ms, 앞뒤 공백과 대소문자를 무시한 문자 키 두 열 기준 106.25 ms였어요.
-- On an Apple M4 under low load, we timed five comparisons per mode in a Release build of the candidate, with 100,000 rows and 10 columns on each side. Excluding input generation, median computation times were 5.29 ms by row position, 44.44 ms with one integer key and 106.25 ms with two text keys ignoring surrounding whitespace and case.
-- 같은 탭에서 실행 계획을 두 번 이상 조회한 뒤 ‘직전 계획과 비교’를 켜면 직전 계획(A)과 현재 계획(B)의 비용, 시간, 예상 행 수, 전체 읽기와 주의 항목을 대조할 수 있어요. 노드마다 변경·추가·삭제를 표시해요. 단위나 실측 여부가 달라 직접 비교할 수 없는 지표는 이유를 알려 줘요.
-- After requesting two plans in the same tab, choose Compare with previous plan to compare cost, time, estimated rows, full scans and warnings between the previous plan (A) and the current one (B). Markers identify changed, added and removed nodes. If units or measurement types differ, Tessera explains why a metric cannot be compared.
-- ClickHouse 24.8에서 `EXPLAIN PLAN indexes = 1` 결과를 트리와 그래프로 볼 수 있어요. `ReadFromMergeTree` 노드에서 `PrimaryKey`의 키, 파트와 그래뉼 정보를 확인하세요. `EXPLAIN PIPELINE`은 원문 그대로 보여 줘요.
-- View ClickHouse 24.8 `EXPLAIN PLAN indexes = 1` output as a tree or graph. The `ReadFromMergeTree` node shows `PrimaryKey` details including keys, parts and granules. Tessera preserves the original `EXPLAIN PIPELINE` text.
-- 스키마 비교에서 일반 비고유 인덱스 생성(`CREATE INDEX`)과 데이터 손실 없이 `NULL`을 허용하거나 열 너비를 늘릴 수 있는 변경도 기본 내보내기에 포함해요. 새 표를 만드는 `CREATE TABLE`은 열 변경과 인덱스 생성보다 먼저 나와요.
-- Schema comparison now includes ordinary non-unique indexes (`CREATE INDEX`) and safe column changes, such as allowing `NULL` or increasing column width, in the default export. `CREATE TABLE` statements come before column changes and index creation.
-- 고유 인덱스, 표현식 인덱스, 부분 인덱스와 기본값이 아닌 정렬 규칙을 잃을 수 있는 열 변경은 기본 내보내기에서 제외해요. 이런 항목과 MySQL의 `VARCHAR` 너비 확대는 직접 검토해 주세요.
-- The default export excludes unique, expression and partial indexes and column changes that could lose a non-default collation. Review these changes and MySQL `VARCHAR` widening manually.
+- 사이드바에서 [연결 추가]를 누르면 공식 아이콘과 함께 데이터베이스 7종과 인메모리 저장소 3종이 보여요. 이름을 입력해 검색하거나 방향키로 이동한 뒤 `Enter`로 선택하세요.
+- Choose Add connection in the sidebar to see 7 databases and 3 in-memory stores with their official icons. Type a name to filter the list or use the arrow keys, then press `Enter` to select an engine.
+- Redis, Valkey, Memcached 연결 설정을 [일반], [SSH 터널], [TLS / mTLS], [고급 · 마스킹] 4개 탭으로 나눴어요. 호스트와 포트는 같은 줄에서 입력하고, 저장하기 전에 연결을 테스트할 수 있어요.
+- Redis, Valkey and Memcached connections now have 4 tabs for General, SSH tunnel, TLS / mTLS and Advanced · Masking. Enter the host and port on the same line and test the connection before saving.
+- 사이드바의 16px 아이콘과 창 상단의 연결 표시로 사용 중인 엔진을 구분하세요. 연결을 오른쪽 클릭하거나 `Shift+F10`을 누르고 [접속 정보]를 선택하면 주소를 복사하거나 연결 설정을 편집할 수 있어요.
+- Identify the engine by its 16 px icon in the sidebar and the connection chip at the top of the window. Right-click a connection or press `Shift+F10` and choose Connection details to copy the endpoint or edit the connection.
+- 결과 표에서 셀을 선택하면 아래에 합계, 평균, 최솟값, 최댓값과 고유값 개수가 표시돼요. 한 열의 값이 어느 구간에 몰려 있는지 보려면 [분포 보기]를 누르세요.
+- Select cells in a result grid to see the sum, average, minimum, maximum and distinct count below the grid. Choose Show distribution to see where values in a column cluster.
+- 표를 오른쪽 클릭하고 [다른 연결로 복사…]를 선택하세요. 열려 있는 연결의 기존 표를 고르고 열을 맞추면 중간 파일 없이 데이터를 옮길 수 있어요. 행을 추가하거나 키가 같은 행을 갱신하고, 오류가 나면 되돌릴지 해당 행을 건너뛸지 정할 수 있어요.
+- Right-click a table and choose Copy to Another Connection. Pick an existing table on an open connection and map the columns to transfer data without an intermediate file. Append rows or update matching keys, and choose whether to roll back on error or skip rejected rows.
 
 **좋아진 것**
-- Oracle에서 `CURRENT_SCHEMA`로 다른 소유자의 표 상세를 열 때 제약 조건의 기본 정보와 열 정보를 각각 하나의 뷰에서 읽어요. 외래 키가 있을 때만 참조 키를 조회해요.
-- When you use `CURRENT_SCHEMA` to inspect another owner’s table in Oracle, Tessera reads constraint definitions and columns from separate views. It looks up referenced keys only when the table has foreign keys.
-- LAN의 Oracle 19c에서 목록을 포함한 첫 전체 상세 조회는 0.17.0의 69.77초에서 이번 후보의 18.91초로 약 72.9% 짧아졌어요. 서로 다른 시점에 한 번씩 관측한 결과로, 서버 캐시나 부하의 영향은 분리하지 않았어요.
-- On Oracle 19c over a LAN, the first full table detail request including the listing took 69.77 s in 0.17.0 and 18.91 s in this candidate, about 72.9% less time. We measured each version once at different times and did not isolate server cache or load effects.
-- 같은 표에서 목록 조회를 뺀 후속 상세 조회 5회 중 4회는 155.9~263.7 ms, 나머지 1회는 4,669.7 ms였어요. 세그먼트 조회 권한이 없으면 크기를 `NoPrivilege`로 처리했고, 상세·세그먼트 조회 기록에 `ORA-01003`은 없었어요.
-- Excluding the listing, four of five subsequent detail requests for the same table took 155.9–263.7 ms. The other took 4,669.7 ms. Missing segment privileges produced `NoPrivilege` for the size. The detail and segment logs contained no `ORA-01003` errors.
-- 긴 SQL 문서를 편집할 때 문장 경계를 바뀐 부분부터 갱신해요. 저부하 Apple M4에서 0.17.0과 이번 후보의 Release 빌드를 번갈아 장면별로 각 25개 표본을 측정했어요. 5.3 MB 문서의 앞·중간·끝에서 시험한 9개 장면에서 타건 배치의 중앙값이 9.7~37.7% 줄고, 키 한 번을 누를 때 가장 큰 단일 메모리 할당이 192 B에서 128 B로 줄었어요.
-- When you edit long SQL documents, Tessera updates statement boundaries incrementally. We alternated Release builds of 0.17.0 and this candidate on an Apple M4 under low load, collecting 25 samples per version per scenario. Across nine typing scenarios at the start, middle and end of a 5.3 MB document, median batch times fell by 9.7–37.7%. The largest single allocation per keystroke fell from 192 B to 128 B.
-- 같은 교차 측정에서 SQL 5만 줄 전체를 문장으로 나누는 시간의 중앙값은 16.96 ms에서 13.80 ms로 18.7% 줄었어요.
-- In the same alternating runs, the median time to split 50,000 lines of SQL into statements fell by 18.7%, from 16.96 ms to 13.80 ms.
-- AMD GPU와 1920×1080 60 Hz 화면을 갖춘 Windows PC에서 SQLite에 연결하고 0.17.0과 이번 후보를 번갈아 측정했어요. 마지막 입력 후 최소 12초를 기다린 뒤 65초씩 측정한 이번 후보의 유휴 시험 6회 모두 화면 갱신 대기(VSync) 스레드와 UI 스레드가 깨어난 횟수는 각각 0회였고, 화면도 다시 그리지 않았어요(0 fps).
-- On a Windows PC with an AMD GPU and a 1920×1080 display at 60 Hz, we connected to SQLite and alternated 0.17.0 with this candidate. We waited at least 12 seconds after the last input before each 65-second idle run. In all six candidate runs, the VSync and UI threads recorded zero wakeups and Tessera drew no frames (0 fps).
-- 공개 README의 지원 데이터베이스 목록에 ClickHouse를 추가했어요.
-- The public README now lists ClickHouse among the supported databases.
+- Apple M4에서 키 5,000개로 폴더 트리를 처음 만드는 시간의 중앙값이 0.18.0의 0.286 ms에서 이번 후보의 0.113 ms로 60.5% 줄었어요.
+- On an Apple M4, median time to build the folder tree for 5,000 keys fell by 60.5%, from 0.286 ms in 0.18.0 to 0.113 ms in this candidate.
+- 같은 키를 목록에 추가하는 시간의 중앙값은 0.321 ms에서 0.080 ms로 75.0% 줄었어요. 관측한 차이는 같은 버전끼리 비교한 A/A 변동폭을 넘었지만, A/A 측정 자체의 편차가 커서 이 수치는 참고용이에요.
+- Median time to add the same keys to the list fell by 75.0%, from 0.321 ms to 0.080 ms. The difference exceeded the variation in our same-version A/A comparison, but that comparison was too noisy to confirm a repeatable gain.
+- 0.17.0과 비교한 후보 빌드에서 한글 검색 시간의 중앙값은 1만 셀에서 20.346%, 10만 셀에서 20.150% 줄었어요. 10만 셀 숫자 검색은 0.17.0보다 62.0%, 0.18.0보다 62.9% 짧았어요. 100만 셀 한글 검색에서는 일관된 단축을 확인하지 못했어요.
+- Compared with 0.17.0, median Korean text search time in a candidate build fell by 20.346% across 10,000 cells and 20.150% across 100,000 cells. Numeric search across 100,000 cells took 62.0% less time than in 0.17.0 and 62.9% less than in 0.18.0. We found no consistent improvement for Korean text across 1,000,000 cells.
+- Oracle 스키마 비교용 시험 데이터에서 양쪽 카탈로그 행을 수집해 스키마를 만드는 시간의 중앙값이 0.18.0의 2.633 ms에서 1.729 ms로 34.3% 줄었어요. 서버 응답을 기다리는 시간은 제외했어요.
+- In a benchmark using sample Oracle catalog rows, building both schemas for comparison took a median of 1.729 ms, down 34.3% from 2.633 ms in 0.18.0. This excludes time waiting for the server.
+- 서로 다른 SQLite 파일 사이에서 10만 행을 직접 복사하는 데 159.9 ms, CSV로 내보내고 다시 가져오는 데 303.5 ms가 걸렸어요. 직결 복사가 47.3% 짧았어요. 별도 측정에서는 각각 133.3 ms와 246.3 ms로 45.9% 짧았어요.
+- Copying 100,000 rows directly between separate SQLite files took 159.9 ms, 47.3% less time than the 303.5 ms for CSV export and import. A separate run took 133.3 ms and 246.3 ms respectively, a 45.9% reduction.
+- Release 빌드에서 두 테마의 브랜드 아이콘 20개를 미리 그리는 데 새 프로세스 5회 중앙값으로 3.56 ms가 걸렸어요. 캐시에서 다시 읽을 때 측정한 최대 단일 할당은 0 B였어요.
+- In a Release build, pre-rendering the 20 brand icon slots across both themes took a median of 3.56 ms over 5 fresh processes. The largest allocation measured on a cached lookup was 0 B.
+- 문서를 처음 수정할 때 한 번 동기화한 뒤에는 일반 타건 때마다 탭 정보를 다시 맞추지 않아요. 일반 입력 20회와 별도 1회 시험에서 모두 `BINDING_SYNCS == 0`을 확인했어요.
+- After the first edit syncs the tab state, ordinary keystrokes no longer repeat that work. Both a 20-keystroke test and a separate 1-keystroke test recorded `BINDING_SYNCS == 0`.
 
-**고친 것** — 세션 복원 기록을 스레드별로 분리해 병렬 시험에서 다른 복원 결과를 덮어쓰던 문제를 고쳤어요. Each thread now keeps its own session restore report, so parallel tests no longer overwrite each other’s results. PostgreSQL 로컬 터널에서 `localhost`의 IPv6 연결이 거절되면 세션 모니터의 보조 연결도 IPv4로 다시 시도해요. If a local PostgreSQL tunnel refuses the IPv6 connection to `localhost`, the monitor’s secondary connection retries over IPv4. Oracle 11g XE가 지원하지 않는 `FETCH FIRST`와 `CON_ID` 때문에 세션 모니터 조회가 실패하던 문제를 고쳤어요. 이 버전에서는 `ROWNUM`으로 행 수를 제한해요. Session Monitor now uses `ROWNUM` on Oracle 11g XE and avoids unsupported `FETCH FIRST` and `CON_ID` references that caused sampling to fail. ClickHouse 읽기 전용 검사기가 `EXPLAIN PLAN indexes = 1`을 잘못 차단하던 문제를 고쳤어요. The ClickHouse read-only check now accepts `EXPLAIN PLAN indexes = 1`.
+**고친 것** — SQLite나 PostgreSQL에서 SQL Server의 `varbinary` 열로 복사할 때 `NULL`과 바이너리 값을 함께 저장해도 형식 오류가 나지 않도록 고쳤어요. Fixed a type error when copying a mix of `NULL` and binary values from SQLite or PostgreSQL into a SQL Server `varbinary` column. 분포 그래프에서 구간 이름의 길이가 달라도 개수가 같은 막대는 높이가 같도록 고쳤어요. Bars with equal counts now have the same height even when their labels differ in length. 세션 모니터 위에 대화 상자가 열려 있는 동안 자동 새로 고침을 멈춰요. Oracle에서는 세션 목록을 읽을 수 있다는 사실만으로 제어 권한이 있다고 판단하지 않아요. Session Monitor pauses automatic refresh while a dialog is open. On Oracle, permission to read the session list alone no longer counts as permission to control sessions.
 
 **알아 둘 점**
-- 안전을 위해 세션 모니터에서 다른 세션의 쿼리를 취소하거나 세션을 강제로 종료하는 기능은 이번 버전에서 꺼져 있어요. 직접 실행한 쿼리는 계속 취소할 수 있어요.
-- For safety, Session Monitor cannot cancel another session’s query or terminate that session in this release. You can still cancel your own running query.
-- ClickHouse에서는 현재 노드에서 해당 계정으로 볼 수 있는 실행 중 쿼리(`system.processes`)만 표시하고 락 차단 관계는 표시하지 않아요. SQLite와 인메모리 연결에서는 세션 모니터를 지원하지 않아요.
-- For ClickHouse, the monitor shows only running queries visible to your account on the current node through `system.processes`. It does not show lock blockers. Session Monitor is unavailable for SQLite and in-memory connections.
-- ClickHouse 스키마 비교는 계속 읽기 전용이에요. Memcached 쓰기(CAS 변경)와 `MONITOR` 실행도 계속 비활성 상태예요.
-- ClickHouse schema comparison remains read-only. Memcached writes (CAS updates) and `MONITOR` execution remain disabled.
+- 세션 모니터에서 다른 세션의 쿼리를 취소하거나 세션을 종료하는 기능은 이번 버전에서도 비활성 상태예요.
+- Canceling another session’s query and terminating a session remain disabled in this version of Session Monitor.
+- 같은 SQLite 파일 안에서는 표를 복사할 수 없고, 읽기 전용 연결과 ClickHouse는 대상으로 쓸 수 없어요. 복사 결과가 미확정으로 나오면 대상 표를 먼저 확인하세요. Tessera는 이때 자동으로 다시 보내지 않아요.
+- Table copy cannot target the same SQLite file, a read-only connection or ClickHouse. If the commit outcome is unknown, check the destination table first. Tessera does not retry automatically.
+- Windows에서 SQLite에 연결하고 마지막 입력 후 최소 12초를 기다린 뒤 유휴 상태를 65초씩 측정했어요. 두 버전을 번갈아 측정한 실제 대기 시간은 24.2~25.2초였어요. 이번 후보는 편집기에 포커스가 있을 때와 없을 때 각각 3회, 총 6회 모두 VSync 깨어남이 0회, UI 스레드 깨어남이 0회였고 화면은 0 fps였어요.
+- We waited at least 12 seconds after the last input before measuring 65 seconds of idle time on Windows with SQLite connected. Actual waits across alternating runs of both versions were 24.2–25.2 seconds. In all 6 runs of this candidate, 3 each with and without editor focus, we recorded 0 VSync wakeups, 0 UI thread wakeups and 0 fps.
 
 전체 노트는 [CHANGELOG.md](CHANGELOG.md)에 있어요.
 
@@ -104,7 +94,7 @@ Apple·Microsoft 유료 인증서로 서명하지 않아, 처음 한 번은 운�
 <details>
 <summary><b>macOS</b>에서 처음 열 때</summary>
 
-1. `Tessera-macOS-0.18.0.dmg`를 열고 Tessera를 응용 프로그램 폴더로 옮겨요.
+1. `Tessera-macOS-0.19.0.dmg`를 열고 Tessera를 응용 프로그램 폴더로 옮겨요.
 2. 처음 열 때 "확인할 수 없는 개발자" 안내가 뜨면 **완료**를 눌러요.
 3. **시스템 설정 › 개인정보 보호 및 보안** 맨 아래 **그래도 열기** → **열기**.
 
@@ -114,7 +104,7 @@ Apple·Microsoft 유료 인증서로 서명하지 않아, 처음 한 번은 운�
 <summary><b>Windows</b>에서 처음 설치할 때</summary>
 
 1. Edge 경고가 뜨면 **[⋯] › 유지 › 그래도 계속**.
-2. `Tessera-Windows-setup-0.18.0.exe`를 실행하고, "PC 보호" 창이면 **추가 정보 › 실행**.
+2. `Tessera-Windows-setup-0.19.0.exe`를 실행하고, "PC 보호" 창이면 **추가 정보 › 실행**.
 3. 관리자 권한 없이 설치돼요. 인터넷이 없는 PC는 폐쇄망용으로 설치하고, 업데이트도 새 설치본을 덮어 설치해요.
 
 </details>
