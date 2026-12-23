@@ -1,5 +1,44 @@
 # Tessera 업데이트 노트
 
+## 0.19.2 — 2026-12-24
+인메모리 저장소(Redis·Valkey·Memcached) 화면을 처음 쓰는 분도 한눈에 파악하도록 조건 선택과 실행 단추를 분리하고, 키 목록 너비를 끌어서 조절할 수 있게 다듬었어요. 메모리 분석에서 큰 키를 바로 열어 보거나 표를 복사하고, 관리형 서버리스 환경에서도 접두어별 사용량을 볼 수 있어요. 다크·라이트 모드 모두 [삭제] 단추를 또렷한 빨강으로 바꾸고 위험한 동작의 확인 창을 넓혔어요.
+
+The in-memory store screens for Redis, Valkey and Memcached now separate settings from action buttons so you can find your way around on your first visit. Drag the divider to resize the key list. In Memory analysis, you can open large keys, copy tables and see usage by prefix even on managed serverless deployments. In both dark and light modes, [Delete] is now bright red, and confirmation dialogs for risky actions are wider.
+
+### 고친 것
+- 관리형 서버리스 환경에서 `MEMORY USAGE`를 지원하지 않아도 Redis와 Valkey의 메모리 분석에 접두어별 집계가 나와요. 값 크기(`value_bytes`)와 요소 수(`elements`)는 단위가 달라 따로 합산해요.
+- Memory analysis for Redis and Valkey now shows totals by prefix even when a managed serverless deployment does not support `MEMORY USAGE`. Tessera adds up value sizes (`value_bytes`) and element counts (`elements`) separately.
+
+### 새로 생긴 것
+- 데이터 탐색에서 키 목록과 값 미리보기 사이의 경계선을 끌어 너비를 조절하세요. 경계선에 초점을 두고 `←`·`→`를 누르면 조금씩, `Shift+←`·`Shift+→`를 누르면 더 크게 움직여요. `Home`과 `End`로 최소·최대 너비를 선택하고, `Enter`를 누르거나 경계선을 두 번 클릭하면 기본 너비인 320px로 돌아가요. 정한 너비는 다음 실행에도 유지돼요.
+- In the Data Browser, drag the divider between the key list and the value preview to resize the list. With the divider focused, use `←` and `→` for small steps or `Shift+←` and `Shift+→` for larger steps. Use `Home` and `End` for the minimum and maximum widths. Press `Enter` or double-click the divider to restore the default width of 320px. Tessera remembers the width the next time you open the app.
+
+![키 목록과 값 미리보기 사이에 너비를 조절하는 경계선이 보이는 데이터 탐색 화면](assets/v0192-kv-browser.webp)
+
+- 메모리 분석의 [큰 키 상위 50] 표를 키·노드·크기·동작 네 열로 정리했어요. 노드는 `Primary N1`처럼 역할과 번호로 표시해요. 행이나 [상세 보기]를 누르면 해당 키의 값이 열려요.
+- The [Top 50 big keys] table on the Memory screen now shows four columns labeled Key, Node, Usage and Actions. Nodes appear by role and number, such as `Primary N1`. Click a row or [Show details] to open the key’s value.
+- [행 복사]로 한 행을, [상위 키 복사]로 해당 단위의 큰 키 표 전체를, [접두어 표 복사]로 접두어별 집계 표를 복사하세요. 탭으로 열을 나눈 TSV 형식이라 스프레드시트에 바로 붙여 넣을 수 있어요.
+- Use [Copy row] for one row, [Copy top keys] for the entire table of large keys in the selected unit, or [Copy prefix table] for the totals by prefix. Paste the tab-separated values (TSV) directly into a spreadsheet.
+
+![단위별 접두어 집계와 큰 키 표의 상세 보기 및 복사 단추가 있는 메모리 분석 화면](assets/v0192-kv-memory.webp)
+
+### 좋아진 것
+- 인메모리 화면 상단에 한 줄 안내를 더하고 중복된 실행 단추를 정리했어요. 보기, 키 유형, 조회 개수, 표본 키, 제한 시간, 관찰 시간 같은 조건과 [찾기], [정확 조회], [표본 조사], [MONITOR 검토] 같은 실행 단추 사이에 세로 구분선과 여백을 넣었어요.
+- A short tip at the top of each in-memory screen explains what you can do there. We removed duplicate buttons and grouped settings such as View, Type, Keys per scan, Sample keys, Time limit and Duration. Vertical dividers and spacing set the action buttons apart, including [Scan], [Exact get], [Sample] and [Review MONITOR].
+
+![관찰 시간 선택과 MONITOR 검토 단추를 구분한 화면](assets/v0192-kv-monitor.webp)
+
+- 다크·라이트 모드 모두 [삭제]처럼 주의가 필요한 단추는 빨간 바탕에 흰 글자로 대비를 높였어요. 삭제 확인 창은 [취소]에 먼저 초점이 가요.
+- In both dark and light modes, buttons for destructive actions such as [Delete] now use white text on a solid red background for better contrast. [Cancel] gets focus first in deletion dialogs.
+- 쓰기 잠금을 풀거나 콘솔 기록과 세션 키 목록을 비울 때, 미확정 기록을 정리할 때 확인 창이 열려요. 저장하지 않은 편집을 닫거나 다른 화면으로 이동할 때도 경고를 보여 줘요. 운영 환경에서 표본을 조사하거나 많은 키를 한꺼번에 조사하기 전에는 서버에 미칠 영향을 확인할 수 있어요.
+- Tessera asks for confirmation before you unlock writes, clear console history or the session’s key list, or remove an unresolved record. It also warns you before you close an editor or leave a screen with unsaved changes. Before sampling in production or taking a large sample, you can review the potential impact on the server.
+
+![취소 단추에 초점이 있고 삭제 단추가 빨간색으로 표시된 연결 삭제 확인 창](assets/v0192-danger-delete.webp)
+
+### 알아 둘 점
+- 운영 환경이거나 환경을 확인할 수 없으면 메모리 분석 화면과 복사한 표에서 키 이름과 접두어를 가려요. 가려진 키는 상세 보기와 개별 행 복사를 사용할 수 없어요. 표를 복사할 때는 수식으로 해석될 수 있는 값 앞에 작은따옴표를 붙여요.
+- In production or when the environment is unknown, Tessera masks key names and prefixes in Memory analysis and in copied tables. You can’t open a masked key or copy its row individually. When you copy a table, Tessera adds a leading apostrophe to values that a spreadsheet might interpret as formulas.
+
 ## 0.19.1 — 2026-12-23
 Valkey와 Redis 클러스터 및 관리형 서버리스 환경에서 연결이 실패하던 문제를 고쳤어요. 연결 화면에서 인증 방식, 클러스터 호스트와 포트, TLS를 설정하거나 SSL 옵션이 담긴 JDBC URL을 붙여 넣으세요. 키 브라우저에서는 한 번에 100~2,000개씩 조회하고, 이름의 일부만 입력해도 첫 구간을 넘어 검색할 수 있어요.
 
