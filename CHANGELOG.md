@@ -1,5 +1,35 @@
 # Tessera 업데이트 노트
 
+## 0.19.1 — 2026-12-23
+Valkey와 Redis 클러스터 및 관리형 서버리스 환경에서 연결이 실패하던 문제를 고쳤어요. 연결 화면에서 인증 방식, 클러스터 호스트와 포트, TLS를 설정하거나 SSL 옵션이 담긴 JDBC URL을 붙여 넣으세요. 키 브라우저에서는 한 번에 100~2,000개씩 조회하고, 이름의 일부만 입력해도 첫 구간을 넘어 검색할 수 있어요.
+
+Valkey and Redis connections work again on clusters and managed serverless deployments. Choose authentication, enter the cluster host and port, and toggle TLS or paste a JDBC URL with SSL options. In the key browser, load 100 to 2,000 keys at a time and search beyond the first batch by typing part of a key name.
+
+### 고친 것
+- Valkey나 Redis 클러스터에 직접 연결할 때 시드 주소 하나만 입력하면 Tessera가 샤드와 읽기 노드를 자동으로 찾아요. 관리형 서버리스 환경의 `6379`·`6380` 포트를 지원하고, 공유 프록시를 거치거나 노드 주소가 IP인 경우에도 TLS 연결에 필요한 서버 이름(SNI)을 보내요. 발견한 목록 밖으로 향하는 리다이렉트와 허용되지 않은 내부 주소로의 연결은 계속 차단해요.
+- When you connect directly to a Valkey or Redis cluster, Tessera discovers shards and read replicas from a single seed endpoint. It supports ports `6379` and `6380` on managed serverless deployments and sends the TLS server name (SNI) for shared proxies and nodes listed by IP address. Tessera still blocks redirects to undiscovered nodes and connections to unauthorized internal addresses.
+- 키 검색란에 `*`, `?`, `[` 같은 와일드카드 없이 `order`를 입력하면 `*order*`로 검색해요. 첫 구간에 일치하는 키가 없어도 다음 구간을 계속 스캔해요. 검색할 구간이 남았다는 안내가 보이면 [더 찾기]를 누르세요. [정확 조회]는 입력한 이름을 그대로 사용해요.
+- Type `order` without wildcards such as `*`, `?` or `[` to search for `*order*`. The scan continues past empty batches even when the first batch has no matches. If a message says there are more keys to scan, choose [Find more]. [Exact get] uses the name exactly as you typed it.
+
+### 새로 생긴 것
+- 인메모리 연결 화면에서 [인증 없음], [비밀번호], [사용자 및 비밀번호] 중 하나를 선택하세요. 클러스터 모드에서도 호스트와 포트를 같은 줄에 입력할 수 있어요.
+- In the in-memory connection form, choose [None], [Password] or [User and password] under Authentication. You can enter the host and port on the same line in cluster mode too.
+- [일반] 탭의 [TLS / SSL 사용]을 선택하거나 `jdbc:redis:cluster://cache.example:6379?ssl=true` 같은 URL을 붙여 넣으세요. ElastiCache Serverless 호스트를 입력하면 TLS가 자동으로 켜져요. 연결에 실패하면 TLS, 인증, 클러스터 구성(토폴로지) 문제인지 서버에 도달할 수 없는지 알려 줘요.
+- Select [Use TLS / SSL] on the [General] tab or paste a URL such as `jdbc:redis:cluster://cache.example:6379?ssl=true`. Entering an ElastiCache Serverless host turns on TLS automatically. Connection errors now distinguish TLS, authentication and cluster topology problems from an unreachable server.
+
+![클러스터 호스트와 포트, TLS 설정, 세 가지 인증 방식이 보이는 인메모리 연결 화면](assets/v0191-kv-connection.webp)
+
+- Valkey와 Redis 키 브라우저 상단의 [조회 개수]에서 한 번에 불러올 키 개수를 `100`, `200`, `500`, `1,000`, `2,000` 중에서 고르세요. 기본값은 `500`이에요.
+- Use [Keys per scan] at the top of the Valkey and Redis key browser to load `100`, `200`, `500`, `1,000` or `2,000` keys at a time. The default is `500`.
+
+![키 이름이나 패턴을 입력하는 검색란과 조회 개수 다섯 가지가 보이는 키 브라우저](assets/v0191-kv-browser.webp)
+
+### 알아 둘 점
+- Valkey나 Redis 클러스터에 연결할 때는 노드 하나의 호스트와 포트만 입력해도 돼요. 여러 주소를 입력하려면 호스트 칸에서 쉼표로 구분하세요. 포트를 생략한 주소에는 포트 칸의 값을 사용해요.
+- To connect to a Valkey or Redis cluster, enter the host and port of one node. For multiple nodes, separate addresses with commas in the host field. Addresses without a port use the value in the port field.
+- 키 이름의 일부만 알면 검색란에 그대로 입력하세요. 이름 전체를 알고 있다면 [정확 조회]로 해당 키만 열 수 있어요. 유형 필터를 사용하면 엔진이 한 번에 조회할 개수를 정해요.
+- If you know part of a key name, type it in the search box. If you know the full name, use [Exact get] to open that key. When you filter by type, the engine sets the number of keys per scan.
+
 ## 0.19.0 — 2026-12-23
 새 연결 창에서 데이터베이스와 인메모리 저장소를 한 번에 검색하세요. 결과 표에서 셀을 골라 값의 분포를 살펴보고, 다른 연결의 표로 데이터를 바로 복사할 수 있어요. Search databases and in-memory stores in one place. Select cells to explore their distribution, or copy a table directly to another connection.
 
