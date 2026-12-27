@@ -12,18 +12,18 @@
 </p>
 
 <p align="center">
-  Latest version <b>v0.21.0</b> · 2026-12-27 · <a href="CHANGELOG.en.md">Changelog</a> · <a href="https://github.com/smparkuntitle/tessera-releases/releases">All releases</a>
+  Latest version <b>v0.22.0</b> · 2026-12-27 · <a href="CHANGELOG.en.md">Changelog</a> · <a href="https://github.com/smparkuntitle/tessera-releases/releases">All releases</a>
 </p>
 
 <table align="center">
   <tr>
     <td align="center" valign="top">
-      <a href="https://github.com/smparkuntitle/tessera-releases/releases/download/v0.21.0/Tessera-macOS-0.21.0.dmg"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/download-macos-dark-en.svg"><img src="assets/download-macos-en.svg" width="272" height="56" alt="Download for macOS"></picture></a><br>
+      <a href="https://github.com/smparkuntitle/tessera-releases/releases/download/v0.22.0/Tessera-macOS-0.22.0.dmg"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/download-macos-dark-en.svg"><img src="assets/download-macos-en.svg" width="272" height="56" alt="Download for macOS"></picture></a><br>
       <sub>For Macs with Apple silicon (M1 or later)</sub>
     </td>
     <td align="center" valign="top">
-      <a href="https://github.com/smparkuntitle/tessera-releases/releases/download/v0.21.0/Tessera-Windows-setup-0.21.0.exe"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/download-windows-dark-en.svg"><img src="assets/download-windows-en.svg" width="272" height="56" alt="Download for Windows"></picture></a><br>
-      <sub><a href="https://github.com/smparkuntitle/tessera-releases/releases/download/v0.21.0/Tessera-Windows-offline-setup-0.21.0.exe">Download the offline installer</a></sub>
+      <a href="https://github.com/smparkuntitle/tessera-releases/releases/download/v0.22.0/Tessera-Windows-setup-0.22.0.exe"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/download-windows-dark-en.svg"><img src="assets/download-windows-en.svg" width="272" height="56" alt="Download for Windows"></picture></a><br>
+      <sub><a href="https://github.com/smparkuntitle/tessera-releases/releases/download/v0.22.0/Tessera-Windows-offline-setup-0.22.0.exe">Download the offline installer</a></sub>
     </td>
   </tr>
 </table>
@@ -52,7 +52,7 @@
 
 - Edit multiline text and raw JSON in the cell viewer or row details form. Right-click a cell to exclude a value or NULLs, or copy selected values as a SQL `IN` list.
 - Edit cells in the results grid and review your changes. [Copy SQL] uses the dialect of the connected database. [Compare] includes saved edits even before you refresh.
-- Compare schemas and export DDL for SQL*Plus, sqlcmd or the Tessera editor. CSV, TSV and XLSX imports read files in the background, and you can cancel a read in progress. CSV and TSV exports are faster even when you have reordered or hidden columns or saved edits.
+- Compare schemas and export DDL for SQL*Plus, sqlcmd or the Tessera editor. CSV, TSV and XLSX imports read files in the background, and you can cancel a read in progress. CSV, TSV, INSERT and JSON exports are faster when you have reordered or hidden columns. CSV and TSV exports are also faster with saved edits.
 
 ### In-memory workbench
 
@@ -88,37 +88,22 @@
 
 </details>
 
-## What’s new in v0.21.0
+## What’s new in v0.22.0
 
-Edit multiline text and raw JSON, find tables by column name and reopen closed SQL tabs. You can also compare results and import and export data faster.
+Filtering and time search on timestamp columns are faster, and so is sorting columns with only a few distinct values. `INSERT` and JSON exports with reordered or hidden columns and SQL Server result decoding also do less work.
 
 <details>
 <summary>View changes</summary>
 
-**What’s New**
-- Edit multiline text and raw JSON in the cell viewer or row details form. Click [Apply], then review your changes before saving.
-- Press `F12` or right-click a table or view in the SQL editor to open it; if you name another SQL Server database, Tessera won’t open a table of the same name in the current one. In object search, switch to [Column name] and choose [View data]. For SQLite, Tessera skips broken views. Neither feature is available for ClickHouse.
-- Right-click a cell to filter results locally with [Exclude this value], [Show only NULLs] or [Exclude NULLs]. Excluding a value also hides NULLs. You can copy selected values as a SQL `IN` list in your database’s dialect.
-- Press `⌘⇧T` or `Ctrl+Shift+T`, or choose [Reopen Closed Tab] in the command palette. Tessera keeps up to 10 recent SQL tabs in memory, with an 8 MiB limit on their combined SQL, and reopens the most recent one first. If the profile’s database engine changed, the tab opens disconnected.
-- Choose Korean or English at the top of the changelog in About to switch the language of the notes without changing the app language.
-
 **Improvements**
-- CSV and TSV exports write row values directly without cloning them, reducing memory allocations. Export times fell by about 48–59% with reordered or hidden columns and 9–22% with saved edits in the original column order.
-- When comparing results while ignoring case and leading or trailing spaces, Tessera converts and hashes text keys less often. Comparing 100,000 rows took about 54–58% less time with text keys and 37% less with mixed keys.
-- Tessera builds the tab list once per redraw and reuses the group index. With 200 tabs open, switching tabs and sorting the menu took about 54–55% less time.
-- Imports now use an index to find duplicate Upsert keys and copy ordinary CSV data in spans. For 100,000 rows, duplicate checks took about 92–98% less time and CSV preparation about 80% less. These figures cover local preparation only. Leave [Batch (rows)] blank for the default. For PostgreSQL, Tessera adjusts it to the column count, up to 1,000 rows, or 500 when skipping errors. Importing 100,000 rows into a three-column table took about half as many round trips and 28–43% less time with 0–20 ms of added latency.
-- For Oracle, Tessera groups foreign key lookups by owner and prefetches results for narrow queries. With a warm cache and 20–50 ms of added latency per round trip, individual detail queries for tables with many foreign keys or `NOT NULL` constraints took about 42–50% less time. At low latency, full details can take longer than before. The first switch to full details after a shared pool flush can also take longer.
-
-**Fixes**
-- When you copy or export one result as `INSERT` statements, Tessera preserves backslashes in MySQL. For PostgreSQL, it escapes backslashes and uses `decode` for binary values. In SQL copied from MySQL edits, `WHERE` keys containing backslashes use hexadecimal literals to avoid collation errors.
-- Query history now masks string arguments to MySQL `AES_ENCRYPT` and `AES_DECRYPT` while preserving similarly named identifiers outside those calls.
-- For PostgreSQL, Tessera now uses one conversion path for Boolean bind values. Local filters distinguish integers above `2^53` and match timestamps with fractional seconds, `NaN` and infinities by their displayed values.
+- Filtering a timestamp column with [Filter by this value] or [Exclude this value] takes about 88–91% less time on Windows and 66–70% less on macOS. On our Windows test PC, [Filter by this value] went from 25.3 ms to 2.4 ms for 20,000 rows and from 127.9 ms to 14.3 ms for 100,000 rows. These times don’t include drawing the results.
+- Sorting 100,000 rows by a timestamp column with only a few distinct values takes about 74% less time on Windows and 30% less on macOS. Searching 100,000 timestamp rows by an `HH:mm:ss` time also takes about 55% less time on Windows and 53% less on macOS. Blank filter boxes now skip unnecessary column type inference.
+- Exporting results with reordered or hidden columns, or saved edits, to `INSERT` or JSON now writes row values directly without cloning them, cutting memory allocations. On macOS with 100,000 rows and 20 columns, export times fell by about 41–42% for `INSERT` with reordered or hidden columns and 38% for JSON with reordered columns. Exporting repeated timestamp values to JSON also avoids intermediate strings and repeated conversions, taking about 29% less time.
+- Decoding SQL Server query rows no longer allocates temporary lists per row and formats date and time values directly. In offline 100,000-row, 20-column tests on macOS, row decoding took about 49% less time with no date/time columns, 45% less with one, 68% less with 20, and 29% less with 20 `DATETIMEOFFSET` columns. End-to-end TLS fetches of 100,000 rows and 20 date/time columns from a test SQL Server also took about 41% less time.
 
 **Good to Know**
-- Closed SQL tabs stay in memory only, up to 10 tabs and 8 MiB of SQL in total. The oldest tabs drop off first, and quitting clears the list.
-- After an Oracle shared pool flush, expanding a table and switching to full details can take longer while the server parses each statement for the first time. This is a one-time cost per statement.
-- [Filter by this value] compares timestamps to the second as displayed. This can take longer on 100,000 rows. Tessera runs the filter in the background above 20,000 rows.
-- For MySQL `AES_ENCRYPT` and `AES_DECRYPT`, history masks literals inside the parentheses along with the key. The SQL sent to the server is unchanged.
+- Sorting a timestamp column with many different values can take about 2–5% longer than before. For 100,000 rows, that is about 0.3 ms on macOS and 3–4 ms on Windows.
+- SQL Server queries with few or no date/time columns may take about as long to fetch as before. In our test with no date/time columns, fetching took about 3% longer.
 
 </details>
 
@@ -131,7 +116,7 @@ Tessera checks the official release repository for new versions. When you choose
 <details>
 <summary>First launch on <b>macOS</b></summary>
 
-1. Open `Tessera-macOS-0.21.0.dmg` and drag Tessera to Applications.
+1. Open `Tessera-macOS-0.22.0.dmg` and drag Tessera to Applications.
 2. If Gatekeeper says it can’t verify the developer when you open the app, click **Done**.
 3. In **System Settings › Privacy & Security**, click **Open Anyway**, then **Open**.
 
@@ -141,9 +126,9 @@ Tessera checks the official release repository for new versions. When you choose
 <summary>Installation on <b>Windows</b></summary>
 
 1. If Edge warns you about the download, select **⋯ › Keep › Keep anyway**.
-2. Run `Tessera-Windows-setup-0.21.0.exe`. You don’t need administrator privileges.
+2. Run `Tessera-Windows-setup-0.22.0.exe`. You don’t need administrator privileges.
 3. If SmartScreen displays “Windows protected your PC”, select **More info › Run anyway**.
-4. For an offline PC, transfer and run `Tessera-Windows-offline-setup-0.21.0.exe`. To update, run the offline installer for the new version.
+4. For an offline PC, transfer and run `Tessera-Windows-offline-setup-0.22.0.exe`. To update, run the offline installer for the new version.
 
 </details>
 
