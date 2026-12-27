@@ -2,6 +2,45 @@
 
 [한국어](CHANGELOG.md) · **English**
 
+## 0.21.0 — 2026-12-27
+Edit multiline text and raw JSON, find tables by column name and reopen closed SQL tabs. You can also compare results and import and export data faster.
+
+### What’s New
+- Edit multiline text and raw JSON in the cell viewer or row details form. Click [Apply], then review your changes before saving.
+
+![Raw JSON in the cell viewer with a syntax error location and the Apply button](assets/v0210-viewer-edit.webp)
+
+- Press `F12` or right-click a table or view in the SQL editor to open it; if you name another SQL Server database, Tessera won’t open a table of the same name in the current one. In object search, switch to [Column name] and choose [View data]. For SQLite, Tessera skips broken views. Neither feature is available for ClickHouse.
+
+![Column name search results with View data buttons for matching tables and views](assets/v0210-column-search.webp)
+
+- Right-click a cell to filter results locally with [Exclude this value], [Show only NULLs] or [Exclude NULLs]. Excluding a value also hides NULLs. You can copy selected values as a SQL `IN` list in your database’s dialect.
+
+![Cell menu with Copy as IN list, Exclude this value and NULL filters](assets/v0210-filter-in-menu.webp)
+
+- Press `⌘⇧T` or `Ctrl+Shift+T`, or choose [Reopen Closed Tab] in the command palette. Tessera keeps up to 10 recent SQL tabs in memory, with an 8 MiB limit on their combined SQL, and reopens the most recent one first. If the profile’s database engine changed, the tab opens disconnected.
+- Choose Korean or English at the top of the changelog in About to switch the language of the notes without changing the app language.
+
+![English release notes for 0.21.0 selected in the Korean About dialog](assets/v0210-about-lang.webp)
+
+### Improvements
+- CSV and TSV exports write row values directly without cloning them, reducing memory allocations. Export times fell by about 48–59% with reordered or hidden columns and 9–22% with saved edits in the original column order.
+- When comparing results while ignoring case and leading or trailing spaces, Tessera converts and hashes text keys less often. Comparing 100,000 rows took about 54–58% less time with text keys and 37% less with mixed keys.
+- Tessera builds the tab list once per redraw and reuses the group index. With 200 tabs open, switching tabs and sorting the menu took about 54–55% less time.
+- Imports now use an index to find duplicate Upsert keys and copy ordinary CSV data in spans. For 100,000 rows, duplicate checks took about 92–98% less time and CSV preparation about 80% less. These figures cover local preparation only. Leave [Batch (rows)] blank for the default. For PostgreSQL, Tessera adjusts it to the column count, up to 1,000 rows, or 500 when skipping errors. Importing 100,000 rows into a three-column table took about half as many round trips and 28–43% less time with 0–20 ms of added latency.
+- For Oracle, Tessera groups foreign key lookups by owner and prefetches results for narrow queries. With a warm cache and 20–50 ms of added latency per round trip, individual detail queries for tables with many foreign keys or `NOT NULL` constraints took about 42–50% less time. At low latency, full details can take longer than before. The first switch to full details after a shared pool flush can also take longer.
+
+### Fixes
+- When you copy or export one result as `INSERT` statements, Tessera preserves backslashes in MySQL. For PostgreSQL, it escapes backslashes and uses `decode` for binary values. In SQL copied from MySQL edits, `WHERE` keys containing backslashes use hexadecimal literals to avoid collation errors.
+- Query history now masks string arguments to MySQL `AES_ENCRYPT` and `AES_DECRYPT` while preserving similarly named identifiers outside those calls.
+- For PostgreSQL, Tessera now uses one conversion path for Boolean bind values. Local filters distinguish integers above `2^53` and match timestamps with fractional seconds, `NaN` and infinities by their displayed values.
+
+### Good to Know
+- Closed SQL tabs stay in memory only, up to 10 tabs and 8 MiB of SQL in total. The oldest tabs drop off first, and quitting clears the list.
+- After an Oracle shared pool flush, expanding a table and switching to full details can take longer while the server parses each statement for the first time. This is a one-time cost per statement.
+- [Filter by this value] compares timestamps to the second as displayed. This can take longer on 100,000 rows. Tessera runs the filter in the background above 20,000 rows.
+- For MySQL `AES_ENCRYPT` and `AES_DECRYPT`, history masks literals inside the parentheses along with the key. The SQL sent to the server is unchanged.
+
 ## 0.20.1 — 2026-12-26
 This release strengthens safeguards for connections and file handling. Read-only checks and MySQL certificate verification are stricter, and you can expand the full SQL before running change statements. You can also guard against spreadsheet formulas when exporting to CSV or TSV. We cut repeated work in PostgreSQL queries and imports, and in copying and exporting results with saved edits.
 
