@@ -2,6 +2,19 @@
 
 [한국어](CHANGELOG.md) · **English**
 
+## 0.22.0 — 2026-12-27
+Filtering and time search on timestamp columns are faster, and so is sorting columns with only a few distinct values. `INSERT` and JSON exports with reordered or hidden columns and SQL Server result decoding also do less work.
+
+### Improvements
+- Filtering a timestamp column with [Filter by this value] or [Exclude this value] takes about 88–91% less time on Windows and 66–70% less on macOS. On our Windows test PC, [Filter by this value] went from 25.3 ms to 2.4 ms for 20,000 rows and from 127.9 ms to 14.3 ms for 100,000 rows. These times don’t include drawing the results.
+- Sorting 100,000 rows by a timestamp column with only a few distinct values takes about 74% less time on Windows and 30% less on macOS. Searching 100,000 timestamp rows by an `HH:mm:ss` time also takes about 55% less time on Windows and 53% less on macOS. Blank filter boxes now skip unnecessary column type inference.
+- Exporting results with reordered or hidden columns, or saved edits, to `INSERT` or JSON now writes row values directly without cloning them, cutting memory allocations. On macOS with 100,000 rows and 20 columns, export times fell by about 41–42% for `INSERT` with reordered or hidden columns and 38% for JSON with reordered columns. Exporting repeated timestamp values to JSON also avoids intermediate strings and repeated conversions, taking about 29% less time.
+- Decoding SQL Server query rows no longer allocates temporary lists per row and formats date and time values directly. In offline 100,000-row, 20-column tests on macOS, row decoding took about 49% less time with no date/time columns, 45% less with one, 68% less with 20, and 29% less with 20 `DATETIMEOFFSET` columns. End-to-end TLS fetches of 100,000 rows and 20 date/time columns from a test SQL Server also took about 41% less time.
+
+### Good to Know
+- Sorting a timestamp column with many different values can take about 2–5% longer than before. For 100,000 rows, that is about 0.3 ms on macOS and 3–4 ms on Windows.
+- SQL Server queries with few or no date/time columns may take about as long to fetch as before. In our test with no date/time columns, fetching took about 3% longer.
+
 ## 0.21.0 — 2026-12-27
 Edit multiline text and raw JSON, find tables by column name and reopen closed SQL tabs. You can also compare results and import and export data faster.
 
