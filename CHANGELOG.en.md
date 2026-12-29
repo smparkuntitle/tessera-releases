@@ -2,6 +2,21 @@
 
 [한국어](CHANGELOG.md) · **English**
 
+## 0.23.0 — 2026-12-30
+Narrow windows and 130% text scaling now have cleaner layouts, contrast and keyboard controls. Large binary (`BLOB`) previews, the hex viewer and Redis/Valkey binary drafts are also faster.
+
+### Improvements
+- On narrow windows or at 130% scale, the English sidebar keeps [New folder] and [Add connection] visible, and you can operate the sort menu and buttons with `Tab`, `Enter` and `Space`. The results toolbar wraps into two rows so the first row stays visible in the default layout, and result comparison folds options on narrow windows.
+- The cell editor, edit review and hex viewer dialogs now keep their header and footer actions fixed while the body scrolls. At enlarged scales, we fixed overlapping hints in object search, clipped actions in schema diff and ERD, hidden delimiter and ISO options in export, and comment hints and default examples in table structure.
+- For newly calculated column widths at larger scales, result headers now show primary key and filtered column names ahead of type labels, and the disabled [Compare] button has higher contrast. Multi-cell selections outline the outer range while distinguishing the active cell and right-click target, and danger or transaction dialogs focus [Cancel] initially.
+- For large binary (`BLOB`) cells in the results grid, Tessera now formats only the prefix needed for the 500-character preview. In synthetic tests on Apple M1 Pro, 1 MiB first-frame display dropped from 35.0 ms to 0.25 ms (about 99% less) and scrolling 64 KiB rows dropped from 49.3 ms to 1.54 ms (about 97% less). Copy and search still use the full value.
+- The cell viewer now writes hex dumps into one buffer and streamlines plain ASCII line widths. In synthetic tests on Apple M1 Pro, opening a 64 KiB hex view dropped from 3.35 ms to 0.38 ms (about 89% less), and reflowing lines for the same formatted text took about 81% less time.
+- In the Redis and Valkey editor, Tessera now writes lowercase hex into one buffer and reuses validated UTF-8 text. In synthetic tests on Apple M1 Pro, loading a 1 MiB binary draft dropped from 33.3 ms to 2.53 ms (about 92% less), and loading a 64 KiB UTF-8 draft took about 19% less time.
+
+### Good to Know
+- Scrolling large binary (`BLOB`) results while search is active still inspects full values and can take longer. The timings above come from macOS single-operation tests excluding server round trips and final display presentation.
+- Because danger and transaction confirmation dialogs focus [Cancel] initially, `Enter` and `Space` cancel on key release. `Esc` still cancels on key press; to run an action from the keyboard, press `Tab` to move to the action button first.
+
 ## 0.22.0 — 2026-12-27
 Filtering and time search on timestamp columns are faster, and so is sorting columns with only a few distinct values. `INSERT` and JSON exports with reordered or hidden columns and SQL Server result decoding also do less work.
 
