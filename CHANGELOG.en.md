@@ -2,6 +2,21 @@
 
 [한국어](CHANGELOG.md) · **English**
 
+## 0.24.0 — 2026-12-31
+Run queries across multiple databases from one data source, pin default query schemas, use a multi-line Valkey/Redis query editor, review expanded schema diffs with selective migration SQL, enjoy new result tools, and scroll searched `BLOB` grids much faster.
+
+### Improvements
+- Multi-database execution: switch the target database within the same data source and run queries without reopening the connection settings (PostgreSQL, and SQL Server with the multi-database option on).
+- Default query schema pinning: pin a default query schema per connection or database so the toolbar, sidebar, autocomplete and F12 go-to-definition follow it.
+- Multi-line Valkey & Redis query editor: write and run multi-line commands like SQL, review and approve write or dangerous batches, and restore closed tabs and the previous session.
+- Expanded schema diff and selective migration: browse tables and children in a tree with trigger/routine, column-attribute and line diffs, then copy, save as `.sql` or open selected migration SQL in a target DB tab.
+- Result copy, vertical row compare, named binds and pinned history: copy JSON, `SQL WHERE` or `SQL UPDATE`, compare 2 to 16 rows vertically (differences only), bind values by names in double curly braces (except ClickHouse), and filter pinned history or open masked SQL after confirmation.
+- Faster searched `BLOB` scrolling: in synthetic macOS tests with 192 rows of 64 KiB `BLOB` data under active search, the first draw of newly visible rows ran over 10x faster (94.6 ms to 1.47 ms for an early match; 87.4 ms to 4.62 ms for a full scan).
+
+### Good to Know
+- The Valkey and Redis query editor was verified against standalone servers; full-scan commands (`KEYS`, `HGETALL`, `SMEMBERS`, full `LRANGE`) are blocked with `SCAN` or range hints. Schema migration leaves view and sequence creation, string defaults, and table, view, routine or sequence drops to manual review.
+- Performance figures come from headless macOS synthetic tests excluding server round trips and display presentation; `BLOB` search speedups vary with match position and payload size.
+
 ## 0.23.0 — 2026-12-30
 Narrow windows and 130% text scaling now have cleaner layouts, contrast and keyboard controls. Large binary (`BLOB`) previews, the hex viewer and Redis/Valkey binary drafts are also faster.
 
