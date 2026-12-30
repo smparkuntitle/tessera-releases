@@ -12,18 +12,18 @@
 </p>
 
 <p align="center">
-  Latest version <b>v0.23.0</b> · 2026-12-30 · <a href="CHANGELOG.en.md">Changelog</a> · <a href="https://github.com/smparkuntitle/tessera-releases/releases">All releases</a>
+  Latest version <b>v0.24.0</b> · 2026-12-31 · <a href="CHANGELOG.en.md">Changelog</a> · <a href="https://github.com/smparkuntitle/tessera-releases/releases">All releases</a>
 </p>
 
 <table align="center">
   <tr>
     <td align="center" valign="top">
-      <a href="https://github.com/smparkuntitle/tessera-releases/releases/download/v0.23.0/Tessera-macOS-0.23.0.dmg"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/download-macos-dark-en.svg"><img src="assets/download-macos-en.svg" width="272" height="56" alt="Download for macOS"></picture></a><br>
+      <a href="https://github.com/smparkuntitle/tessera-releases/releases/download/v0.24.0/Tessera-macOS-0.24.0.dmg"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/download-macos-dark-en.svg"><img src="assets/download-macos-en.svg" width="272" height="56" alt="Download for macOS"></picture></a><br>
       <sub>For Macs with Apple silicon (M1 or later)</sub>
     </td>
     <td align="center" valign="top">
-      <a href="https://github.com/smparkuntitle/tessera-releases/releases/download/v0.23.0/Tessera-Windows-setup-0.23.0.exe"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/download-windows-dark-en.svg"><img src="assets/download-windows-en.svg" width="272" height="56" alt="Download for Windows"></picture></a><br>
-      <sub><a href="https://github.com/smparkuntitle/tessera-releases/releases/download/v0.23.0/Tessera-Windows-offline-setup-0.23.0.exe">Download the offline installer</a></sub>
+      <a href="https://github.com/smparkuntitle/tessera-releases/releases/download/v0.24.0/Tessera-Windows-setup-0.24.0.exe"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/download-windows-dark-en.svg"><img src="assets/download-windows-en.svg" width="272" height="56" alt="Download for Windows"></picture></a><br>
+      <sub><a href="https://github.com/smparkuntitle/tessera-releases/releases/download/v0.24.0/Tessera-Windows-offline-setup-0.24.0.exe">Download the offline installer</a></sub>
     </td>
   </tr>
 </table>
@@ -88,24 +88,24 @@
 
 </details>
 
-## What’s new in v0.23.0
+## What’s new in v0.24.0
 
-Narrow windows and 130% text scaling now have cleaner layouts, contrast and keyboard controls. Large binary (`BLOB`) previews, the hex viewer and Redis/Valkey binary drafts are also faster.
+Run queries across multiple databases from one data source, pin default query schemas, use a multi-line Valkey/Redis query editor, review expanded schema diffs with selective migration SQL, enjoy new result tools, and scroll searched `BLOB` grids much faster.
 
 <details>
 <summary>View changes</summary>
 
 **Improvements**
-- On narrow windows or at 130% scale, the English sidebar keeps [New folder] and [Add connection] visible, and you can operate the sort menu and buttons with `Tab`, `Enter` and `Space`. The results toolbar wraps into two rows so the first row stays visible in the default layout, and result comparison folds options on narrow windows.
-- The cell editor, edit review and hex viewer dialogs now keep their header and footer actions fixed while the body scrolls. At enlarged scales, we fixed overlapping hints in object search, clipped actions in schema diff and ERD, hidden delimiter and ISO options in export, and comment hints and default examples in table structure.
-- For newly calculated column widths at larger scales, result headers now show primary key and filtered column names ahead of type labels, and the disabled [Compare] button has higher contrast. Multi-cell selections outline the outer range while distinguishing the active cell and right-click target, and danger or transaction dialogs focus [Cancel] initially.
-- For large binary (`BLOB`) cells in the results grid, Tessera now formats only the prefix needed for the 500-character preview. In synthetic tests on Apple M1 Pro, 1 MiB first-frame display dropped from 35.0 ms to 0.25 ms (about 99% less) and scrolling 64 KiB rows dropped from 49.3 ms to 1.54 ms (about 97% less). Copy and search still use the full value.
-- The cell viewer now writes hex dumps into one buffer and streamlines plain ASCII line widths. In synthetic tests on Apple M1 Pro, opening a 64 KiB hex view dropped from 3.35 ms to 0.38 ms (about 89% less), and reflowing lines for the same formatted text took about 81% less time.
-- In the Redis and Valkey editor, Tessera now writes lowercase hex into one buffer and reuses validated UTF-8 text. In synthetic tests on Apple M1 Pro, loading a 1 MiB binary draft dropped from 33.3 ms to 2.53 ms (about 92% less), and loading a 64 KiB UTF-8 draft took about 19% less time.
+- Multi-database execution: switch the target database within the same data source and run queries without reopening the connection settings (PostgreSQL, and SQL Server with the multi-database option on).
+- Default query schema pinning: pin a default query schema per connection or database so the toolbar, sidebar, autocomplete and F12 go-to-definition follow it.
+- Multi-line Valkey & Redis query editor: write and run multi-line commands like SQL, review and approve write or dangerous batches, and restore closed tabs and the previous session.
+- Expanded schema diff and selective migration: browse tables and children in a tree with trigger/routine, column-attribute and line diffs, then copy, save as `.sql` or open selected migration SQL in a target DB tab.
+- Result copy, vertical row compare, named binds and pinned history: copy JSON, `SQL WHERE` or `SQL UPDATE`, compare 2 to 16 rows vertically (differences only), bind values by names in double curly braces (except ClickHouse), and filter pinned history or open masked SQL after confirmation.
+- Faster searched `BLOB` scrolling: in synthetic macOS tests with 192 rows of 64 KiB `BLOB` data under active search, the first draw of newly visible rows ran over 10x faster (94.6 ms to 1.47 ms for an early match; 87.4 ms to 4.62 ms for a full scan).
 
 **Good to Know**
-- Scrolling large binary (`BLOB`) results while search is active still inspects full values and can take longer. The timings above come from macOS single-operation tests excluding server round trips and final display presentation.
-- Because danger and transaction confirmation dialogs focus [Cancel] initially, `Enter` and `Space` cancel on key release. `Esc` still cancels on key press; to run an action from the keyboard, press `Tab` to move to the action button first.
+- The Valkey and Redis query editor was verified against standalone servers; full-scan commands (`KEYS`, `HGETALL`, `SMEMBERS`, full `LRANGE`) are blocked with `SCAN` or range hints. Schema migration leaves view and sequence creation, string defaults, and table, view, routine or sequence drops to manual review.
+- Performance figures come from headless macOS synthetic tests excluding server round trips and display presentation; `BLOB` search speedups vary with match position and payload size.
 
 </details>
 
@@ -118,7 +118,7 @@ Tessera checks the official release repository for new versions. When you choose
 <details>
 <summary>First launch on <b>macOS</b></summary>
 
-1. Open `Tessera-macOS-0.23.0.dmg` and drag Tessera to Applications.
+1. Open `Tessera-macOS-0.24.0.dmg` and drag Tessera to Applications.
 2. If Gatekeeper says it can’t verify the developer when you open the app, click **Done**.
 3. In **System Settings › Privacy & Security**, click **Open Anyway**, then **Open**.
 
@@ -128,9 +128,9 @@ Tessera checks the official release repository for new versions. When you choose
 <summary>Installation on <b>Windows</b></summary>
 
 1. If Edge warns you about the download, select **⋯ › Keep › Keep anyway**.
-2. Run `Tessera-Windows-setup-0.23.0.exe`. You don’t need administrator privileges.
+2. Run `Tessera-Windows-setup-0.24.0.exe`. You don’t need administrator privileges.
 3. If SmartScreen displays “Windows protected your PC”, select **More info › Run anyway**.
-4. For an offline PC, transfer and run `Tessera-Windows-offline-setup-0.23.0.exe`. To update, run the offline installer for the new version.
+4. For an offline PC, transfer and run `Tessera-Windows-offline-setup-0.24.0.exe`. To update, run the offline installer for the new version.
 
 </details>
 
