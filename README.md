@@ -12,18 +12,18 @@
 </p>
 
 <p align="center">
-  최신 버전 <b>v0.23.0</b> · 2026-12-30 · <a href="CHANGELOG.md">업데이트 노트</a> · <a href="https://github.com/smparkuntitle/tessera-releases/releases">모든 버전</a>
+  최신 버전 <b>v0.24.0</b> · 2026-12-31 · <a href="CHANGELOG.md">업데이트 노트</a> · <a href="https://github.com/smparkuntitle/tessera-releases/releases">모든 버전</a>
 </p>
 
 <table align="center">
   <tr>
     <td align="center" valign="top">
-      <a href="https://github.com/smparkuntitle/tessera-releases/releases/download/v0.23.0/Tessera-macOS-0.23.0.dmg"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/download-macos-dark.svg"><img src="assets/download-macos.svg" width="272" height="56" alt="macOS용 내려받기"></picture></a><br>
+      <a href="https://github.com/smparkuntitle/tessera-releases/releases/download/v0.24.0/Tessera-macOS-0.24.0.dmg"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/download-macos-dark.svg"><img src="assets/download-macos.svg" width="272" height="56" alt="macOS용 내려받기"></picture></a><br>
       <sub>Apple Silicon(M1 이상) 탑재 Mac용</sub>
     </td>
     <td align="center" valign="top">
-      <a href="https://github.com/smparkuntitle/tessera-releases/releases/download/v0.23.0/Tessera-Windows-setup-0.23.0.exe"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/download-windows-dark.svg"><img src="assets/download-windows.svg" width="272" height="56" alt="Windows용 내려받기"></picture></a><br>
-      <sub><a href="https://github.com/smparkuntitle/tessera-releases/releases/download/v0.23.0/Tessera-Windows-offline-setup-0.23.0.exe">폐쇄망용 설치 파일 내려받기</a></sub>
+      <a href="https://github.com/smparkuntitle/tessera-releases/releases/download/v0.24.0/Tessera-Windows-setup-0.24.0.exe"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/download-windows-dark.svg"><img src="assets/download-windows.svg" width="272" height="56" alt="Windows용 내려받기"></picture></a><br>
+      <sub><a href="https://github.com/smparkuntitle/tessera-releases/releases/download/v0.24.0/Tessera-Windows-offline-setup-0.24.0.exe">폐쇄망용 설치 파일 내려받기</a></sub>
     </td>
   </tr>
 </table>
@@ -88,24 +88,24 @@
 
 </details>
 
-## 이번 버전 v0.23.0
+## 이번 버전 v0.24.0
 
-좁은 창과 130% 확대 화면의 레이아웃, 대비, 키보드 조작을 다듬었어요. 큰 바이너리(`BLOB`) 표시와 16진 뷰어, Redis·Valkey 바이너리 편집 준비도 빨라졌어요.
+다중 데이터베이스 즉시 실행, 기본 조회 스키마 고정, Valkey·Redis 멀티라인 쿼리창, 확장 스키마 비교·선택형 마이그레이션, 상용 IDE 편집·복사 도구와 큰 `BLOB` 검색 성능 개선을 담았어요.
 
 <details>
 <summary>변경 사항 펼쳐 보기</summary>
 
 **좋아진 것**
-- 좁은 창이나 130% 확대 화면에서도 영어 사이드바의 [새 폴더]·[연결 추가]가 보이고 `Tab`·`Enter`·`Space`로 정렬 메뉴와 단추를 조작할 수 있어요. 결과 패널 도구줄은 두 줄로 정리해 기본 배치에서 편집·필터·연결 끊김에도 첫 행이 보이고, 결과 비교는 좁은 창에서 옵션을 접어 표를 먼저 보여 줘요.
-- 셀 편집, 변경 검토, 16진 뷰어 창은 제목과 하단 동작 단추를 고정한 채 본문만 스크롤해요. 확대된 객체 검색의 안내·단추 겹침, 스키마 비교·ERD 단추 잘림, 내보내기 구분자·ISO 옵션 가림, 표 구조의 빈 주석 안내와 기본값 예시를 함께 고쳤어요.
-- 새로 계산한 열 폭에서는 확대된 결과 표의 기본 키와 필터 열 이름을 자료형보다 먼저 보여 주고, 비활성 [비교] 단추의 글자와 테두리 대비를 높였어요. 다중 선택은 바깥 둘레와 활성 셀·우클릭 대상을 선 두께로 구분하고, 위험·트랜잭션 확인 창은 [취소]에 초기 초점 테두리를 표시해요.
-- 큰 바이너리(`BLOB`) 셀을 결과 표에 처음 표시할 때 500자 미리보기에 필요한 앞부분만 읽어요. Apple M1 Pro 합성 시험에서 1 MiB 첫 표시가 35.0 ms에서 0.25 ms로 약 99%, 64 KiB 새 행 스크롤이 49.3 ms에서 1.54 ms로 약 97% 줄었어요. [복사]와 검색은 원본 전체를 써요.
-- 셀 뷰어의 16진 덤프를 한 버퍼에 쓰고 일반 ASCII 줄 너비 계산을 줄였어요. Apple M1 Pro 합성 시험에서 64 KiB 16진 처음 열기 시간이 3.35 ms에서 0.38 ms로 약 89%, 같은 서식의 줄바꿈 재계산 시간도 약 81% 줄었어요.
-- Redis·Valkey 키 편집기에서 바이너리를 16진 글로 바꿀 때 한 버퍼에 쓰고 검증된 UTF-8 글을 재사용해요. Apple M1 Pro 합성 시험에서 1 MiB 바이너리 편집 준비 시간이 33.3 ms에서 2.53 ms로 약 92%, 64 KiB UTF-8 편집 준비 시간이 약 19% 줄었어요.
+- 다중 데이터베이스 실행: 한 데이터소스에 데이터베이스가 여러 개 있을 때 연결 설정을 다시 열지 않고 대상만 바꿔 바로 쿼리를 실행할 수 있어요(PostgreSQL, 다중 데이터베이스 옵션을 켠 SQL Server).
+- 기본 조회 스키마 고정: 연결이나 데이터베이스별로 기본 조회 스키마를 고정하면 도구막대·사이드바·자동완성·F12 정의 이동이 해당 스키마에 맞춰 동작해요.
+- Valkey·Redis 멀티라인 쿼리창: 일반 쿼리창처럼 여러 줄 명령을 입력·실행하고, 쓰기·위험 명령은 검토·승인 뒤 실행하며 닫은 탭과 이전 세션을 복원해요.
+- 확장 스키마 비교와 선택형 마이그레이션: 표·열·제약·인덱스를 계층 트리로 보고 트리거·루틴·열 속성·줄 단위 비교와 선택한 작업의 마이그레이션 SQL 복사·`.sql` 저장·대상 DB 새 탭 열기를 지원해요.
+- 결과 복사·세로 비교·이름 바인드·이력 고정: 결과 표에서 JSON·`SQL WHERE`·`SQL UPDATE` 복사와 2개에서 16개 행 세로 비교(차이만 보기)를 지원하고, 이중 중괄호로 이름을 감싸 쓰는 값 바인드(ClickHouse 제외)와 실행 기록 고정 필터·가린 SQL 새 탭 확인을 추가했어요.
+- 큰 `BLOB` 검색 스크롤 성능 개선: 검색을 켠 64 KiB `BLOB` 192행 macOS 합성 시험에서 새 구간 첫 그리기가 10배 이상 빨라졌어요(앞쪽 일치 94.6 ms에서 1.47 ms, 끝까지 스캔 87.4 ms에서 4.62 ms).
 
 **알아 둘 점**
-- 큰 바이너리(`BLOB`) 결과에서 검색어를 켠 채 스크롤하면 일치 확인을 위해 원본 전체를 읽으므로 시간이 더 걸릴 수 있어요. 위 수치는 서버 응답과 화면 출력 완료 시간을 뺀 macOS 단일 연산 시험 결과예요.
-- 위험·트랜잭션 확인 창에서 초기 초점이 [취소]에 놓이면서 `Enter`와 `Space`는 키를 뗄 때 취소돼요. `Esc`는 누를 때 바로 취소되며, 키보드로 실행하려면 `Tab`으로 동작 단추로 옮긴 뒤 누르세요.
+- Valkey·Redis 쿼리창은 단독 서버 기준으로 검증했고 전체 스캔(`KEYS`·`HGETALL`·`SMEMBERS`·`LRANGE` 전체)은 차단하고 `SCAN`·범위 조회를 안내해요. 스키마 마이그레이션에서 뷰·시퀀스 생성, 문자형 기본값, 표·뷰·루틴·시퀀스 삭제는 SQL을 만들지 않고 수동 검토로 남겨 둬요.
+- 성능 수치는 서버 응답과 실제 화면 출력 완료를 뺀 macOS 헤드리스 합성 시험 결과이며, `BLOB` 검색 개선 폭은 일치 위치와 자료 크기에 따라 달라질 수 있어요.
 
 </details>
 
@@ -118,7 +118,7 @@ Tessera는 공식 배포 저장소에서 새 버전을 확인해요. 업데이�
 <details>
 <summary><b>macOS</b>에서 처음 열 때</summary>
 
-1. `Tessera-macOS-0.23.0.dmg`를 열고 Tessera를 응용 프로그램 폴더로 옮겨요.
+1. `Tessera-macOS-0.24.0.dmg`를 열고 Tessera를 응용 프로그램 폴더로 옮겨요.
 2. 앱을 열 때 Gatekeeper가 개발자를 확인할 수 없다고 알리면 **완료**를 눌러요.
 3. **시스템 설정 › 개인정보 보호 및 보안**에서 **그래도 열기**를 누르고 **열기**를 선택해요.
 
@@ -128,9 +128,9 @@ Tessera는 공식 배포 저장소에서 새 버전을 확인해요. 업데이�
 <summary><b>Windows</b>에서 설치할 때</summary>
 
 1. Edge에서 다운로드 경고가 뜨면 **⋯ › 유지 › 그래도 계속**을 선택해요.
-2. `Tessera-Windows-setup-0.23.0.exe`를 실행해요. 관리자 권한은 필요 없어요.
+2. `Tessera-Windows-setup-0.24.0.exe`를 실행해요. 관리자 권한은 필요 없어요.
 3. SmartScreen의 PC 보호 안내가 뜨면 **추가 정보 › 실행**을 선택해요.
-4. 폐쇄망에서는 `Tessera-Windows-offline-setup-0.23.0.exe`를 옮겨서 설치해요. 업데이트할 때도 새 버전의 폐쇄망용 설치 파일을 실행하세요.
+4. 폐쇄망에서는 `Tessera-Windows-offline-setup-0.24.0.exe`를 옮겨서 설치해요. 업데이트할 때도 새 버전의 폐쇄망용 설치 파일을 실행하세요.
 
 </details>
 
