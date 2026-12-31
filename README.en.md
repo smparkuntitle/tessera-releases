@@ -12,18 +12,18 @@
 </p>
 
 <p align="center">
-  Latest version <b>v0.24.0</b> · 2026-12-31 · <a href="CHANGELOG.en.md">Changelog</a> · <a href="https://github.com/smparkuntitle/tessera-releases/releases">All releases</a>
+  Latest version <b>v0.25.0</b> · 2027-01-01 · <a href="CHANGELOG.en.md">Changelog</a> · <a href="https://github.com/smparkuntitle/tessera-releases/releases">All releases</a>
 </p>
 
 <table align="center">
   <tr>
     <td align="center" valign="top">
-      <a href="https://github.com/smparkuntitle/tessera-releases/releases/download/v0.24.0/Tessera-macOS-0.24.0.dmg"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/download-macos-dark-en.svg"><img src="assets/download-macos-en.svg" width="272" height="56" alt="Download for macOS"></picture></a><br>
+      <a href="https://github.com/smparkuntitle/tessera-releases/releases/download/v0.25.0/Tessera-macOS-0.25.0.dmg"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/download-macos-dark-en.svg"><img src="assets/download-macos-en.svg" width="272" height="56" alt="Download for macOS"></picture></a><br>
       <sub>For Macs with Apple silicon (M1 or later)</sub>
     </td>
     <td align="center" valign="top">
-      <a href="https://github.com/smparkuntitle/tessera-releases/releases/download/v0.24.0/Tessera-Windows-setup-0.24.0.exe"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/download-windows-dark-en.svg"><img src="assets/download-windows-en.svg" width="272" height="56" alt="Download for Windows"></picture></a><br>
-      <sub><a href="https://github.com/smparkuntitle/tessera-releases/releases/download/v0.24.0/Tessera-Windows-offline-setup-0.24.0.exe">Download the offline installer</a></sub>
+      <a href="https://github.com/smparkuntitle/tessera-releases/releases/download/v0.25.0/Tessera-Windows-setup-0.25.0.exe"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/download-windows-dark-en.svg"><img src="assets/download-windows-en.svg" width="272" height="56" alt="Download for Windows"></picture></a><br>
+      <sub><a href="https://github.com/smparkuntitle/tessera-releases/releases/download/v0.25.0/Tessera-Windows-offline-setup-0.25.0.exe">Download the offline installer</a></sub>
     </td>
   </tr>
 </table>
@@ -88,24 +88,24 @@
 
 </details>
 
-## What’s new in v0.24.0
+## What’s new in v0.25.0
 
-Run queries across multiple databases from one data source, pin default query schemas, use a multi-line Valkey/Redis query editor, review expanded schema diffs with selective migration SQL, enjoy new result tools, and scroll searched `BLOB` grids much faster.
+Schema Diff and migration review have been redesigned from the ground up with live connection/DB/schema pickers, a change-first three-column tree, synthesized syntax-highlighted DDL diffs, a collapsible SQL drawer and broader real-world DDL generation.
 
 <details>
 <summary>View changes</summary>
 
 **Improvements**
-- Multi-database execution: switch the target database within the same data source and run queries without reopening the connection settings (PostgreSQL, and SQL Server with the multi-database option on).
-- Default query schema pinning: pin a default query schema per connection or database so the toolbar, sidebar, autocomplete and F12 go-to-definition follow it.
-- Multi-line Valkey & Redis query editor: write and run multi-line commands like SQL, review and approve write or dangerous batches, and restore closed tabs and the previous session.
-- Expanded schema diff and selective migration: browse tables and children in a tree with trigger/routine, column-attribute and line diffs, then copy, save as `.sql` or open selected migration SQL in a target DB tab.
-- Result copy, vertical row compare, named binds and pinned history: copy JSON, `SQL WHERE` or `SQL UPDATE`, compare 2 to 16 rows vertically (differences only), bind values by names in double curly braces (except ClickHouse), and filter pinned history or open masked SQL after confirmation.
-- Faster searched `BLOB` scrolling: in synthetic macOS tests with 192 rows of 64 KiB `BLOB` data under active search, the first draw of newly visible rows ran over 10x faster (94.6 ms to 1.47 ms for an early match; 87.4 ms to 4.62 ms for a full scan).
+- Live pickers and quick entry: choose connections, databases and schemas from dropdowns, including two databases on the same server. Open Schema Diff from sidebar menus or the command palette, and keep the current report if an unrelated connection disconnects.
+- Change-first tree and wider workspace: identical objects start hidden with changed items first and child changes rolled up onto parent tables. Compact toolbars and a collapsible, resizable SQL drawer give much more room on `1280×800` screens.
+- Synthesized DDL and highlighted diffs: inspect tables as synthesized `CREATE TABLE` DDL instead of raw catalog dumps, and compare column attributes with localized labels across all six engines. `DDL diff` adds syntax highlighting, changes-only view and collapses empty sides.
+- SQL drawer, jump navigation and risk modal: review line numbers, syntax highlighting and red-marked risky lines in the drawer, and click between tree rows and SQL lines. Include missing prerequisites in one click and approve risky SQL in a modal without hiding the tree.
+- Broader migration SQL coverage: generate DDL for types such as `UUID`, `JSONB`, `TIMESTAMPTZ`, `NUMERIC`, `ENUM`, defaults and auto-increment, plus opt-in `ALTER COLUMN` and `DROP` statements. Oracle `IDENTITY` internal sequence drift and SQLite session column drops are also fixed.
+- Narrow layouts, contrast and host privacy: switch to List and Details tabs on narrow windows or 130% scale so apply checkboxes and actions stay unclipped, with uniform disabled contrast. Auto-generated host names from unnamed connections are omitted from SQL comments and file names.
 
 **Good to Know**
-- The Valkey and Redis query editor was verified against standalone servers; full-scan commands (`KEYS`, `HGETALL`, `SMEMBERS`, full `LRANGE`) are blocked with `SCAN` or range hints. Schema migration leaves view and sequence creation, string defaults, and table, view, routine or sequence drops to manual review.
-- Performance figures come from headless macOS synthetic tests excluding server round trips and display presentation; `BLOB` search speedups vary with match position and payload size.
+- Schema Diff never executes SQL automatically against the target database; it only copies, saves as `.sql` or opens a target DB tab. View and sequence creation, `CASCADE` drops, mismatched column collations and ambiguous names remain manual review items.
+- DDL changes made by external tools or other sessions are not detected automatically; use [Compare again] to refresh. ClickHouse supports schema comparison and detail inspection only and does not generate migration SQL.
 
 </details>
 
@@ -118,7 +118,7 @@ Tessera checks the official release repository for new versions. When you choose
 <details>
 <summary>First launch on <b>macOS</b></summary>
 
-1. Open `Tessera-macOS-0.24.0.dmg` and drag Tessera to Applications.
+1. Open `Tessera-macOS-0.25.0.dmg` and drag Tessera to Applications.
 2. If Gatekeeper says it can’t verify the developer when you open the app, click **Done**.
 3. In **System Settings › Privacy & Security**, click **Open Anyway**, then **Open**.
 
@@ -128,9 +128,9 @@ Tessera checks the official release repository for new versions. When you choose
 <summary>Installation on <b>Windows</b></summary>
 
 1. If Edge warns you about the download, select **⋯ › Keep › Keep anyway**.
-2. Run `Tessera-Windows-setup-0.24.0.exe`. You don’t need administrator privileges.
+2. Run `Tessera-Windows-setup-0.25.0.exe`. You don’t need administrator privileges.
 3. If SmartScreen displays “Windows protected your PC”, select **More info › Run anyway**.
-4. For an offline PC, transfer and run `Tessera-Windows-offline-setup-0.24.0.exe`. To update, run the offline installer for the new version.
+4. For an offline PC, transfer and run `Tessera-Windows-offline-setup-0.25.0.exe`. To update, run the offline installer for the new version.
 
 </details>
 
