@@ -2,6 +2,21 @@
 
 [한국어](CHANGELOG.md) · **English**
 
+## 0.25.0 — 2027-01-01
+Schema Diff and migration review have been redesigned from the ground up with live connection/DB/schema pickers, a change-first three-column tree, synthesized syntax-highlighted DDL diffs, a collapsible SQL drawer and broader real-world DDL generation.
+
+### Improvements
+- Live pickers and quick entry: choose connections, databases and schemas from dropdowns, including two databases on the same server. Open Schema Diff from sidebar menus or the command palette, and keep the current report if an unrelated connection disconnects.
+- Change-first tree and wider workspace: identical objects start hidden with changed items first and child changes rolled up onto parent tables. Compact toolbars and a collapsible, resizable SQL drawer give much more room on `1280×800` screens.
+- Synthesized DDL and highlighted diffs: inspect tables as synthesized `CREATE TABLE` DDL instead of raw catalog dumps, and compare column attributes with localized labels across all six engines. `DDL diff` adds syntax highlighting, changes-only view and collapses empty sides.
+- SQL drawer, jump navigation and risk modal: review line numbers, syntax highlighting and red-marked risky lines in the drawer, and click between tree rows and SQL lines. Include missing prerequisites in one click and approve risky SQL in a modal without hiding the tree.
+- Broader migration SQL coverage: generate DDL for types such as `UUID`, `JSONB`, `TIMESTAMPTZ`, `NUMERIC`, `ENUM`, defaults and auto-increment, plus opt-in `ALTER COLUMN` and `DROP` statements. Oracle `IDENTITY` internal sequence drift and SQLite session column drops are also fixed.
+- Narrow layouts, contrast and host privacy: switch to List and Details tabs on narrow windows or 130% scale so apply checkboxes and actions stay unclipped, with uniform disabled contrast. Auto-generated host names from unnamed connections are omitted from SQL comments and file names.
+
+### Good to Know
+- Schema Diff never executes SQL automatically against the target database; it only copies, saves as `.sql` or opens a target DB tab. View and sequence creation, `CASCADE` drops, mismatched column collations and ambiguous names remain manual review items.
+- DDL changes made by external tools or other sessions are not detected automatically; use [Compare again] to refresh. ClickHouse supports schema comparison and detail inspection only and does not generate migration SQL.
+
 ## 0.24.0 — 2026-12-31
 Run queries across multiple databases from one data source, pin default query schemas, use a multi-line Valkey/Redis query editor, review expanded schema diffs with selective migration SQL, enjoy new result tools, and scroll searched `BLOB` grids much faster.
 
