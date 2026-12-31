@@ -12,18 +12,18 @@
 </p>
 
 <p align="center">
-  최신 버전 <b>v0.24.0</b> · 2026-12-31 · <a href="CHANGELOG.md">업데이트 노트</a> · <a href="https://github.com/smparkuntitle/tessera-releases/releases">모든 버전</a>
+  최신 버전 <b>v0.25.0</b> · 2027-01-01 · <a href="CHANGELOG.md">업데이트 노트</a> · <a href="https://github.com/smparkuntitle/tessera-releases/releases">모든 버전</a>
 </p>
 
 <table align="center">
   <tr>
     <td align="center" valign="top">
-      <a href="https://github.com/smparkuntitle/tessera-releases/releases/download/v0.24.0/Tessera-macOS-0.24.0.dmg"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/download-macos-dark.svg"><img src="assets/download-macos.svg" width="272" height="56" alt="macOS용 내려받기"></picture></a><br>
+      <a href="https://github.com/smparkuntitle/tessera-releases/releases/download/v0.25.0/Tessera-macOS-0.25.0.dmg"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/download-macos-dark.svg"><img src="assets/download-macos.svg" width="272" height="56" alt="macOS용 내려받기"></picture></a><br>
       <sub>Apple Silicon(M1 이상) 탑재 Mac용</sub>
     </td>
     <td align="center" valign="top">
-      <a href="https://github.com/smparkuntitle/tessera-releases/releases/download/v0.24.0/Tessera-Windows-setup-0.24.0.exe"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/download-windows-dark.svg"><img src="assets/download-windows.svg" width="272" height="56" alt="Windows용 내려받기"></picture></a><br>
-      <sub><a href="https://github.com/smparkuntitle/tessera-releases/releases/download/v0.24.0/Tessera-Windows-offline-setup-0.24.0.exe">폐쇄망용 설치 파일 내려받기</a></sub>
+      <a href="https://github.com/smparkuntitle/tessera-releases/releases/download/v0.25.0/Tessera-Windows-setup-0.25.0.exe"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/download-windows-dark.svg"><img src="assets/download-windows.svg" width="272" height="56" alt="Windows용 내려받기"></picture></a><br>
+      <sub><a href="https://github.com/smparkuntitle/tessera-releases/releases/download/v0.25.0/Tessera-Windows-offline-setup-0.25.0.exe">폐쇄망용 설치 파일 내려받기</a></sub>
     </td>
   </tr>
 </table>
@@ -88,24 +88,24 @@
 
 </details>
 
-## 이번 버전 v0.24.0
+## 이번 버전 v0.25.0
 
-다중 데이터베이스 즉시 실행, 기본 조회 스키마 고정, Valkey·Redis 멀티라인 쿼리창, 확장 스키마 비교·선택형 마이그레이션, 상용 IDE 편집·복사 도구와 큰 `BLOB` 검색 성능 개선을 담았어요.
+스키마 비교와 마이그레이션 화면을 처음부터 다시 다듬었어요. 라이브 연결·DB·스키마 드롭다운, 변경 중심 3열 트리, 합성 DDL·구문 강조 비교, 접이식 SQL 서랍과 실전 마이그레이션 SQL 확대를 담았어요.
 
 <details>
 <summary>변경 사항 펼쳐 보기</summary>
 
 **좋아진 것**
-- 다중 데이터베이스 실행: 한 데이터소스에 데이터베이스가 여러 개 있을 때 연결 설정을 다시 열지 않고 대상만 바꿔 바로 쿼리를 실행할 수 있어요(PostgreSQL, 다중 데이터베이스 옵션을 켠 SQL Server).
-- 기본 조회 스키마 고정: 연결이나 데이터베이스별로 기본 조회 스키마를 고정하면 도구막대·사이드바·자동완성·F12 정의 이동이 해당 스키마에 맞춰 동작해요.
-- Valkey·Redis 멀티라인 쿼리창: 일반 쿼리창처럼 여러 줄 명령을 입력·실행하고, 쓰기·위험 명령은 검토·승인 뒤 실행하며 닫은 탭과 이전 세션을 복원해요.
-- 확장 스키마 비교와 선택형 마이그레이션: 표·열·제약·인덱스를 계층 트리로 보고 트리거·루틴·열 속성·줄 단위 비교와 선택한 작업의 마이그레이션 SQL 복사·`.sql` 저장·대상 DB 새 탭 열기를 지원해요.
-- 결과 복사·세로 비교·이름 바인드·이력 고정: 결과 표에서 JSON·`SQL WHERE`·`SQL UPDATE` 복사와 2개에서 16개 행 세로 비교(차이만 보기)를 지원하고, 이중 중괄호로 이름을 감싸 쓰는 값 바인드(ClickHouse 제외)와 실행 기록 고정 필터·가린 SQL 새 탭 확인을 추가했어요.
-- 큰 `BLOB` 검색 스크롤 성능 개선: 검색을 켠 64 KiB `BLOB` 192행 macOS 합성 시험에서 새 구간 첫 그리기가 10배 이상 빨라졌어요(앞쪽 일치 94.6 ms에서 1.47 ms, 끝까지 스캔 87.4 ms에서 4.62 ms).
+- 비교 대상 선택과 바로 열기: 연결, 데이터베이스, 스키마를 드롭다운으로 고르고 같은 서버의 다른 데이터베이스끼리도 비교할 수 있어요. 사이드바 우클릭 메뉴와 명령 팔레트에서 바로 비교 화면을 열고, 무관한 연결이 끊겨도 현재 비교 결과는 그대로 유지돼요.
+- 변경 중심 3열 트리와 넓은 작업 화면: 처음 화면에서 같은 객체는 숨기고 바뀐 항목만 먼저 보여 주며, 테이블 상태에 하위 변경을 함께 표시해요. 상단 도구막대를 줄이고 하단 SQL 서랍을 접고 펼 수 있게 바꿔 `1280×800` 기준 작업 영역을 크게 넓혔어요.
+- 합성 DDL과 구문 강조 비교: 테이블도 원시 카탈로그 대신 합성 `CREATE TABLE` DDL로 보고, 6개 DB의 컬럼 속성을 한국어·영어 라벨로 비교해요. `DDL 비교`는 구문 강조와 변경 줄만 보기를 지원하고, 한쪽이 없는 객체는 빈 열을 접어 긴 정의를 넓게 보여 줘요.
+- SQL 서랍, 양방향 이동과 위험 확인 창: 펼친 SQL 서랍에서 줄 번호, 구문 강조, 위험 줄 빨간 표시를 확인하고 트리와 SQL 줄 사이를 클릭해 오갈 수 있어요. 선행 작업이 빠지면 단추 한 번으로 함께 선택하고, 위험 SQL은 트리가 보이는 확인 창에서 승인한 뒤 전달해요.
+- 실전 마이그레이션 SQL 확대: `UUID`, `JSONB`, `TIMESTAMPTZ`, `NUMERIC`, `ENUM`, 기본값, 자동 증가와 선택형 `ALTER COLUMN`·`DROP` 생성을 넓혔어요. Oracle `IDENTITY` 내부 시퀀스 이름 차이와 SQLite 세션의 열 삭제 제한도 함께 고쳤어요.
+- 좁은 창·대비·호스트 보호 다듬기: 좁은 창이나 130% 확대 화면에서는 목록과 상세를 탭으로 전환해 반영 체크박스와 단추가 잘리지 않게 했고, 비활성 내보내기 단추 대비를 통일했어요. 이름을 비워 만든 연결의 자동 호스트 이름은 SQL 주석과 기본 파일명에서 빼요.
 
 **알아 둘 점**
-- Valkey·Redis 쿼리창은 단독 서버 기준으로 검증했고 전체 스캔(`KEYS`·`HGETALL`·`SMEMBERS`·`LRANGE` 전체)은 차단하고 `SCAN`·범위 조회를 안내해요. 스키마 마이그레이션에서 뷰·시퀀스 생성, 문자형 기본값, 표·뷰·루틴·시퀀스 삭제는 SQL을 만들지 않고 수동 검토로 남겨 둬요.
-- 성능 수치는 서버 응답과 실제 화면 출력 완료를 뺀 macOS 헤드리스 합성 시험 결과이며, `BLOB` 검색 개선 폭은 일치 위치와 자료 크기에 따라 달라질 수 있어요.
+- 비교 화면은 대상 데이터베이스에 SQL을 자동으로 실행하지 않으며, 복사·`.sql` 저장·대상 DB 새 탭 열기로만 전달해요. 뷰·시퀀스 생성, `CASCADE` 삭제, 정렬 규칙이 다른 컬럼과 이름 충돌 객체는 계속 수동 검토로 남겨 둬요.
+- 외부 도구나 다른 세션에서 실행한 DDL 변경은 자동 감지하지 않으므로 필요할 때 [다시 비교]로 최신 상태를 확인하세요. ClickHouse는 비교와 상세 조회만 지원하며 마이그레이션 SQL은 생성하지 않아요.
 
 </details>
 
@@ -118,7 +118,7 @@ Tessera는 공식 배포 저장소에서 새 버전을 확인해요. 업데이�
 <details>
 <summary><b>macOS</b>에서 처음 열 때</summary>
 
-1. `Tessera-macOS-0.24.0.dmg`를 열고 Tessera를 응용 프로그램 폴더로 옮겨요.
+1. `Tessera-macOS-0.25.0.dmg`를 열고 Tessera를 응용 프로그램 폴더로 옮겨요.
 2. 앱을 열 때 Gatekeeper가 개발자를 확인할 수 없다고 알리면 **완료**를 눌러요.
 3. **시스템 설정 › 개인정보 보호 및 보안**에서 **그래도 열기**를 누르고 **열기**를 선택해요.
 
@@ -128,9 +128,9 @@ Tessera는 공식 배포 저장소에서 새 버전을 확인해요. 업데이�
 <summary><b>Windows</b>에서 설치할 때</summary>
 
 1. Edge에서 다운로드 경고가 뜨면 **⋯ › 유지 › 그래도 계속**을 선택해요.
-2. `Tessera-Windows-setup-0.24.0.exe`를 실행해요. 관리자 권한은 필요 없어요.
+2. `Tessera-Windows-setup-0.25.0.exe`를 실행해요. 관리자 권한은 필요 없어요.
 3. SmartScreen의 PC 보호 안내가 뜨면 **추가 정보 › 실행**을 선택해요.
-4. 폐쇄망에서는 `Tessera-Windows-offline-setup-0.24.0.exe`를 옮겨서 설치해요. 업데이트할 때도 새 버전의 폐쇄망용 설치 파일을 실행하세요.
+4. 폐쇄망에서는 `Tessera-Windows-offline-setup-0.25.0.exe`를 옮겨서 설치해요. 업데이트할 때도 새 버전의 폐쇄망용 설치 파일을 실행하세요.
 
 </details>
 
